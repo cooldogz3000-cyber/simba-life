@@ -1,5 +1,42 @@
 [
   {
+    "id": "simba-puppy-at-home-2026-12-01-1",
+    "type": "image",
+    "src": "images/simba-puppy-at-home-2026-12-01-1.jpg",
+    "date": "2026-12-01",
+    "tags": [
+      "日常",
+      "日記"
+    ],
+    "entryId": "day-2026-12-01-puppy-at-home",
+    "alt": "grey toy poodle Simba sitting on pale foam mats in front of a white crate with a beige cushion, tongue slightly out, a bone-shaped tag on a red collar"
+  },
+  {
+    "id": "simba-puppy-at-home-2026-12-01-2",
+    "type": "image",
+    "src": "images/simba-puppy-at-home-2026-12-01-2.jpg",
+    "date": "2026-12-01",
+    "tags": [
+      "日常",
+      "日記"
+    ],
+    "entryId": "day-2026-12-01-puppy-at-home",
+    "alt": "grey toy poodle Simba walking on pale foam mats carrying a colorful ball with the number 54 in its mouth"
+  },
+  {
+    "id": "simba-puppy-at-home-2026-12-01-3",
+    "type": "image",
+    "src": "images/simba-puppy-at-home-2026-12-01-3.jpg",
+    "date": "2026-12-01",
+    "tags": [
+      "日常",
+      "日記",
+      "家人"
+    ],
+    "entryId": "day-2026-12-01-puppy-at-home",
+    "alt": "grey toy poodle Simba lying on a bed with purple bedding, a person's arm and pink clothing beside him, a red collar with a bone-shaped tag"
+  },
+  {
     "id": "simba-dad-came-back-2026-12-01-1",
     "type": "image",
     "src": "images/simba-dad-came-back-2026-12-01-1.jpg",
@@ -36,6 +73,107 @@
     ],
     "entryId": "day-2026-12-01-dad-came-back",
     "alt": "close-up of grey toy poodle Simba wearing a striped collar bib, a plaid tie with toy glasses, and a coffee cup badge"
+  },
+  {
+    "id": "simba-snoring-2026-11-29-v",
+    "type": "video",
+    "src": "videos/simba-snoring-2026-11-29.mp4",
+    "thumb": "images/simba-snoring-2026-11-29-poster.jpg",
+    "date": "2026-11-29",
+    "tags": [
+      "日常",
+      "日記"
+    ],
+    "entryId": "day-2026-11-29-snoring",
+    "alt": "grey toy poodle Simba sleeping under a white blanket and pillow"
+  },
+  {
+    "id": "outing-2026-11-29-proud-puppy-1",
+    "type": "image",
+    "src": "images/outing-2026-11-29-proud-puppy-1.jpg",
+    "date": "2026-11-29",
+    "tags": [
+      "外出"
+    ],
+    "entryId": "outing-2026-11-29-proud-puppy",
+    "alt": "grey toy poodle Simba standing on textured concrete at night wearing an orange ring around the neck, a yellow-green leash, a photographer's shadow making a peace sign"
+  },
+  {
+    "id": "outing-2026-11-29-proud-puppy-2",
+    "type": "image",
+    "src": "images/outing-2026-11-29-proud-puppy-2.jpg",
+    "date": "2026-11-29",
+    "tags": [
+      "外出"
+    ],
+    "entryId": "outing-2026-11-29-proud-puppy",
+    "alt": "grey toy poodle Simba standing on circular tiled pavement, tongue out, an orange ring around the neck"
+  },
+  {
+    "id": "outing-2026-11-29-proud-puppy-3",
+    "type": "image",
+    "src": "images/outing-2026-11-29-proud-puppy-3.jpg",
+    "date": "2026-11-29",
+    "tags": [
+      "外出"
+    ],
+    "entryId": "outing-2026-11-29-proud-puppy",
+    "alt": "grey toy poodle Simba sitting on white tiled floor looking up, an orange ring around the neck, a yellow-green leash, a yellow painted line on the floor"
+  },
+  {
+    "id": "outing-2026-11-29-proud-puppy-4",
+    "type": "image",
+    "src": "images/outing-2026-11-29-proud-puppy-4.jpg",
+    "date": "2026-11-29",
+    "tags": [
+      "外出"
+    ],
+    "entryId": "outing-2026-11-29-proud-puppy",
+    "alt": "grey toy poodle Simba sitting in a marble-walled elevator licking its nose, an orange ring around the neck, a yellow-green leash"
+  },
+  {
+    "id": "outing-2026-11-29-proud-puppy-5",
+    "type": "image",
+    "src": "images/outing-2026-11-29-proud-puppy-5.jpg",
+    "date": "2026-11-29",
+    "tags": [
+      "外出"
+    ],
+    "entryId": "outing-2026-11-29-proud-puppy",
+    "alt": "grey toy poodle Simba looking up in a tiled hallway, an orange ring around the neck, a yellow-green leash"
+  },
+  {
+    "id": "outing-2026-11-28-dad-travel-walk-1",
+    "type": "image",
+    "src": "images/outing-2026-11-28-dad-travel-walk-1.jpg",
+    "date": "2026-11-28",
+    "tags": [
+      "外出"
+    ],
+    "entryId": "outing-2026-11-28-dad-travel-walk",
+    "alt": "close-up of grey toy poodle Simba on a pale floor mat, mouth slightly open showing teeth, a bone-shaped Simba tag on a red collar, an orange bag at the right"
+  },
+  {
+    "id": "outing-2026-11-28-dad-travel-walk-2",
+    "type": "image",
+    "src": "images/outing-2026-11-28-dad-travel-walk-2.jpg",
+    "date": "2026-11-28",
+    "tags": [
+      "外出"
+    ],
+    "entryId": "outing-2026-11-28-dad-travel-walk",
+    "alt": "close-up of grey toy poodle Simba indoors on a pale floor mat, tongue out, a bone-shaped Simba tag on a red collar, an orange bag at the right, a clothing edge at the bottom-left"
+  },
+  {
+    "id": "outing-2026-11-28-dad-travel-walk-3",
+    "type": "image",
+    "src": "images/outing-2026-11-28-dad-travel-walk-3.jpg",
+    "date": "2026-11-28",
+    "tags": [
+      "外出"
+    ],
+    "entryId": "outing-2026-11-28-dad-travel-walk",
+    "alt": "grey toy poodle Simba sitting in a marble-walled elevator, mouth open and tongue out, a yellow leash around the neck"
   },
   {
     "id": "outing-2026-11-27-moonlight-wont-poop-1",
