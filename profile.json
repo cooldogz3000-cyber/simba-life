@@ -54,11 +54,33 @@
         "clinicWeight": "4.4kg",
         "boosterDate": "2029-12-05",
         "covers": [
-          "狗瘟熱 Distemper",
-          "肝炎 Hepatitis",
-          "副流行性感冒 Parainfluenza",
-          "腸炎 Parvovirus"
-        ]
+          {
+            "name": "狗瘟熱",
+            "en": "Distemper",
+            "note": "嚴重病毒病，可影響呼吸道、腸胃同神經系統"
+          },
+          {
+            "name": "肝炎",
+            "en": "Hepatitis",
+            "note": "傳染性肝炎，可影響肝臟"
+          },
+          {
+            "name": "副流行性感冒",
+            "en": "Parainfluenza",
+            "note": "呼吸道感染，常同「狗咳」有關"
+          },
+          {
+            "name": "腸炎（細小病毒）",
+            "en": "Parvovirus",
+            "note": "嚴重腸胃炎，幼犬尤其危險"
+          }
+        ],
+        "what": "這是一針預防四種狗用病毒的疫苗。",
+        "purposeLabel": "有乜用",
+        "purposeIntro": "打咗可幫助預防：",
+        "intervalLabel": "幾耐打一劑",
+        "interval": "根據呢張針卡，今次 2026年12月5日打完，下次加強針係 2029年12月5日，即大約每 3 年打一劑。",
+        "intervalShort": "大約每 3 年一劑"
       },
       {
         "date": "2026-12-05",
@@ -70,8 +92,17 @@
         "clinicWeight": "4.4kg",
         "boosterDate": "2027-12-05",
         "covers": [
-          "鉤端螺旋體 Leptospira"
-        ]
+          {
+            "name": "鉤端螺旋體",
+            "en": "Leptospira"
+          }
+        ],
+        "what": "這是一針預防鉤端螺旋體病的疫苗（四價）。",
+        "purposeLabel": "有乜用",
+        "purpose": "打咗可幫助預防鉤端螺旋體菌感染；呢種細菌可經受污染的水或動物尿液傳播，可令狗發燒、影響肝腎，人亦有機會受感染。",
+        "intervalLabel": "幾耐打一劑",
+        "interval": "根據呢張針卡，今次 2026年12月5日打完，下次加強針係 2027年12月5日，即大約每 1 年打一劑。",
+        "intervalShort": "大約每 1 年一劑"
       }
     ]
   }

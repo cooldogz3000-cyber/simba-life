@@ -1091,20 +1091,70 @@
         }
         li.appendChild(meta);
 
+        if (rec.what) {
+          var what = document.createElement("p");
+          what.className = "vax-what";
+          what.textContent = rec.what;
+          li.appendChild(what);
+        }
+
         var covers = Array.isArray(rec.covers) ? rec.covers : [];
-        if (covers.length) {
+        if (rec.purpose || rec.purposeIntro || covers.length) {
           var coversLabel = document.createElement("p");
           coversLabel.className = "vax-covers-label";
-          coversLabel.textContent = "覆蓋";
+          coversLabel.textContent = rec.purposeLabel || "有乜用";
           li.appendChild(coversLabel);
-          var coversUl = document.createElement("ul");
-          coversUl.className = "vax-covers";
-          covers.forEach(function (c) {
-            var item = document.createElement("li");
-            item.textContent = c;
-            coversUl.appendChild(item);
-          });
-          li.appendChild(coversUl);
+          if (rec.purpose) {
+            var purpose = document.createElement("p");
+            purpose.className = "vax-purpose";
+            purpose.textContent = rec.purpose;
+            li.appendChild(purpose);
+          }
+          if (rec.purposeIntro) {
+            var intro = document.createElement("p");
+            intro.className = "vax-purpose-intro";
+            intro.textContent = rec.purposeIntro;
+            li.appendChild(intro);
+          }
+          if (covers.length && !rec.purpose) {
+            var coversUl = document.createElement("ul");
+            coversUl.className = "vax-covers";
+            covers.forEach(function (c) {
+              var item = document.createElement("li");
+              var text;
+              var note;
+              if (typeof c === "string") {
+                text = c;
+              } else if (c && c.name) {
+                text = c.en ? c.name + "（" + c.en + "）" : c.name;
+                note = c.note;
+              } else {
+                return;
+              }
+              if (note) {
+                var strong = document.createElement("strong");
+                strong.className = "vax-cover-name";
+                strong.textContent = text;
+                item.appendChild(strong);
+                item.appendChild(document.createTextNode("：" + note));
+              } else {
+                item.textContent = text;
+              }
+              coversUl.appendChild(item);
+            });
+            li.appendChild(coversUl);
+          }
+        }
+
+        if (rec.interval) {
+          var intervalLabel = document.createElement("p");
+          intervalLabel.className = "vax-covers-label";
+          intervalLabel.textContent = rec.intervalLabel || "幾耐打一劑";
+          li.appendChild(intervalLabel);
+          var interval = document.createElement("p");
+          interval.className = "vax-interval";
+          interval.textContent = rec.interval;
+          li.appendChild(interval);
         }
 
         var details = document.createElement("dl");
@@ -1147,14 +1197,23 @@
       boosterList.innerHTML = "";
       boosters.forEach(function (rec) {
         var li = document.createElement("li");
+        var main = document.createElement("div");
+        main.className = "vax-booster-main";
         var time = document.createElement("time");
         time.setAttribute("datetime", rec.boosterDate);
         time.textContent = formatDayLabel(rec.boosterDate);
         var span = document.createElement("span");
         span.className = "vax-booster-name";
         span.textContent = rec.name;
-        li.appendChild(time);
-        li.appendChild(span);
+        main.appendChild(time);
+        main.appendChild(span);
+        li.appendChild(main);
+        if (rec.intervalShort) {
+          var note = document.createElement("p");
+          note.className = "vax-booster-interval";
+          note.textContent = "根據呢張針卡，" + rec.intervalShort;
+          li.appendChild(note);
+        }
         boosterList.appendChild(li);
       });
     }
