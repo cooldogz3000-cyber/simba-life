@@ -1780,7 +1780,7 @@ code {
 
 /* —— 針卡 —— */
 .vax-panel {
-  max-width: 720px;
+  max-width: 100%;
   margin-inline: auto;
 }
 
@@ -1813,80 +1813,144 @@ code {
   height: auto;
 }
 
-.vax-visit-list {
-  margin: 0 0 2.25rem;
-  display: grid;
-  gap: 2.1rem;
-}
-
-.vax-visit-head {
-  margin: 0 0 0.85rem;
-}
-
-.vax-visit-date {
-  margin: 0 0 0.25rem;
-  font-family: var(--font-display);
-  font-size: 1.12rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.vax-visit-meta {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.vax-record-list,
-.vax-booster-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.vax-legend {
   display: grid;
   gap: 1rem;
+  margin: 0 0 1.6rem;
 }
 
-.vax-booster-list {
-  margin: 0 0 0;
+@media (min-width: 800px) {
+  .vax-legend {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
 }
 
-.vax-record {
+.vax-legend-card {
   margin: 0;
-  padding: 1.2rem 1.35rem 1.3rem;
+  padding: 1.15rem 1.2rem 1.2rem;
   background: var(--bg-elevated);
   border: 1px solid var(--warm-line);
   border-radius: var(--radius-sm);
 }
 
-.vax-record-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.35rem;
-}
-
-.vax-name {
+.vax-legend-card h4 {
+  margin: 0 0 0.55rem;
   font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 
-.vax-given {
-  flex: 0 0 auto;
-  font-size: 0.78rem;
+.vax-legend-card .vax-interval {
+  margin-bottom: 0;
+}
+
+.vax-table-wrap {
+  margin: 0 0 2.25rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--warm-line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+}
+
+.vax-table {
+  width: 100%;
+  min-width: 46rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+}
+
+.vax-table-caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0.85rem 0.95rem 0.2rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   color: var(--accent);
 }
 
-.vax-meta {
-  margin: 0 0 0.7rem;
-  font-size: 0.9rem;
+.vax-table th,
+.vax-table td {
+  padding: 0.75rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--warm-line);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.vax-table thead th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   color: var(--muted);
+  background: #f7f3ec;
+  white-space: nowrap;
+  border-bottom-color: var(--warm-line);
+}
+
+.vax-table thead th:first-child,
+.vax-table tbody th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #f7f3ec;
+  box-shadow: 6px 0 8px -8px rgba(29, 29, 31, 0.25);
+}
+
+.vax-table tbody th[scope="row"] {
+  z-index: 1;
+  background: var(--bg-elevated);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.vax-table tbody tr:last-child th,
+.vax-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.vax-table tbody tr.vax-visit-start th,
+.vax-table tbody tr.vax-visit-start td {
+  border-top: 1px solid var(--warm-line);
+}
+
+.vax-table tbody tr.vax-visit-start:first-child th,
+.vax-table tbody tr.vax-visit-start:first-child td {
+  border-top: none;
+}
+
+.vax-table tbody tr.vax-visit-alt th,
+.vax-table tbody tr.vax-visit-alt td {
+  background: #f8f4ee;
+}
+
+.vax-table tbody tr.vax-visit-alt th[scope="row"] {
+  background: #f8f4ee;
+}
+
+.vax-batch-kind {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.vax-col-batch {
+  white-space: nowrap;
+}
+
+.vax-booster-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
 }
 
 .vax-what {
@@ -1940,37 +2004,6 @@ code {
 
 .vax-cover-name {
   font-weight: 600;
-}
-
-.vax-details {
-  margin: 0;
-  display: grid;
-  gap: 0.55rem;
-}
-
-.vax-details > div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.vax-details dt {
-  margin: 0;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-}
-
-.vax-details dd {
-  margin: 0;
-  text-align: right;
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--ink);
-  max-width: 70%;
-  line-height: 1.45;
 }
 
 .vax-booster-list {
