@@ -9,6 +9,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var h = (location.hash || "").replace(/^#/, "").split("?")[0];
+      document.documentElement.setAttribute(
+        "data-view",
+        h === "profile" || h === "vaccination" ? h : "home"
+      );
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -30,6 +39,7 @@
   </header>
 
   <main id="top">
+    <div id="home" class="site-home">
     <!-- Hero / 關於 Simba -->
     <section class="hero" id="about" aria-labelledby="about-title">
       <div class="container hero-stack">
@@ -60,227 +70,6 @@
           <li><strong>角色</strong> 家裡的小太陽</li>
           <li><strong>最愛</strong> 散步、摸頭、午睡</li>
         </ul>
-      </div>
-    </section>
-
-    <!-- 資料 -->
-    <section class="section section-alt" id="profile" aria-labelledby="profile-title">
-      <div class="container">
-        <header class="section-header">
-          <p class="eyebrow">資料</p>
-          <h2 id="profile-title">資料</h2>
-        </header>
-
-        <div class="profile-panel">
-          <dl class="profile-facts">
-            <div>
-              <dt>名字</dt>
-              <dd>Simba</dd>
-            </div>
-            <div>
-              <dt>品種</dt>
-              <dd>灰色玩具貴賓</dd>
-            </div>
-            <div>
-              <dt>出生日期</dt>
-              <dd>2022年5月6日</dd>
-            </div>
-            <div>
-              <dt>性別</dt>
-              <dd>公</dd>
-            </div>
-            <div>
-              <dt>晶片</dt>
-              <dd>AVID * 606 * 059 * 622.</dd>
-            </div>
-            <div>
-              <dt>角色</dt>
-              <dd>家裡的小太陽</dd>
-            </div>
-            <div>
-              <dt>最愛</dt>
-              <dd>散步、摸頭、午睡</dd>
-            </div>
-          </dl>
-
-          <p class="profile-jump"><a href="#vaccination">查看針卡 →</a></p>
-
-          <h3 class="profile-list-label" id="profile-weights-title">重量</h3>
-          <ul class="profile-weight-list" id="profile-weight-list" aria-labelledby="profile-weights-title">
-            <li>
-              <time datetime="2026-12-05">2026年12月5日 · 週六</time>
-              <span class="profile-weight">4.35kg</span>
-            </li>
-            <li>
-              <time datetime="2025-11-22">2025年11月22日 · 週六</time>
-              <span class="profile-weight">4.6kg</span>
-            </li>
-            <li>
-              <time datetime="2025-10-25">2025年10月25日 · 週六</time>
-              <span class="profile-weight">4.5kg</span>
-            </li>
-            <li>
-              <time datetime="2024-11-13">2024年11月13日 · 週三</time>
-              <span class="profile-weight">4.9kg</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 針卡 -->
-    <section class="section" id="vaccination" aria-labelledby="vaccination-title">
-      <div class="container">
-        <header class="section-header">
-          <p class="eyebrow">針卡</p>
-          <h2 id="vaccination-title">針卡</h2>
-        </header>
-
-        <div class="vax-panel" id="vaccination-panel">
-          <div class="vax-card-photos" id="vax-card-photos">
-            <figure class="vax-card-photo">
-              <figcaption>2026年12月5日</figcaption>
-              <img
-                src="images/simba-vaccination-card-2026-12-05.jpg"
-                alt="Simba 針卡（2026年12月5日）"
-                width="1600"
-                height="920"
-                loading="lazy"
-              />
-            </figure>
-            <figure class="vax-card-photo">
-              <figcaption>2024年至2025年</figcaption>
-              <img
-                src="images/simba-vaccination-card-2024-2025.jpg"
-                alt="Simba 針卡（2024年至2025年）"
-                width="1800"
-                height="1177"
-                loading="lazy"
-              />
-            </figure>
-          </div>
-
-          <h3 class="profile-list-label" id="vax-records-title">已打疫苗</h3>
-
-          <div class="vax-legend" id="vax-legend">
-            <article class="vax-legend-card">
-              <h4>Nobivac DHPPi</h4>
-              <p class="vax-what">這是一針預防四種狗用病毒的疫苗。</p>
-              <p class="vax-covers-label">有乜用</p>
-              <p class="vax-purpose-intro">打咗可幫助預防：</p>
-              <ul class="vax-covers">
-                <li><strong class="vax-cover-name">狗瘟熱（Distemper）</strong>：嚴重病毒病，可影響呼吸道、腸胃同神經系統</li>
-                <li><strong class="vax-cover-name">肝炎（Hepatitis）</strong>：傳染性肝炎，可影響肝臟</li>
-                <li><strong class="vax-cover-name">副流行性感冒（Parainfluenza）</strong>：呼吸道感染，常同「狗咳」有關</li>
-                <li><strong class="vax-cover-name">腸炎（細小病毒）（Parvovirus）</strong>：嚴重腸胃炎，幼犬尤其危險</li>
-              </ul>
-              <p class="vax-covers-label">幾耐打一劑</p>
-              <p class="vax-interval">根據呢張針卡，今次 2026年12月5日打完，下次加強針係 2029年12月5日，即大約每 3 年打一劑。</p>
-            </article>
-            <article class="vax-legend-card">
-              <h4>Nobivac L4</h4>
-              <p class="vax-what">這是一針預防鉤端螺旋體病的疫苗（四價）。</p>
-              <p class="vax-covers-label">有乜用</p>
-              <p class="vax-purpose">打咗可幫助預防鉤端螺旋體菌感染；呢種細菌可經受污染的水或動物尿液傳播，可令狗發燒、影響肝腎，人亦有機會受感染。</p>
-              <p class="vax-covers-label">幾耐打一劑</p>
-              <p class="vax-interval">根據呢張針卡，今次 2026年12月5日打完，下次加強針係 2027年12月5日，即大約每 1 年打一劑。</p>
-            </article>
-          </div>
-
-          <div class="vax-table-wrap" id="vax-record-list">
-            <table class="vax-table">
-              <caption class="vax-table-caption">打針記錄</caption>
-              <thead>
-                <tr>
-                  <th scope="col">日期</th>
-                  <th scope="col">疫苗</th>
-                  <th scope="col">批次 / Lot</th>
-                  <th scope="col">有效期</th>
-                  <th scope="col">診所體重</th>
-                  <th scope="col">獸醫</th>
-                  <th scope="col">下次加強針</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="vax-visit-start">
-                  <th scope="row" rowspan="2"><time datetime="2026-12-05">2026年12月5日</time></th>
-                  <td>Nobivac DHPPi</td>
-                  <td class="vax-col-batch"><span class="vax-batch-kind">Batch</span> A858A01</td>
-                  <td>04-2028</td>
-                  <td rowspan="2">4.4kg</td>
-                  <td rowspan="2">DR. YUEN TING DOROTHY CHEUNG</td>
-                  <td><time datetime="2029-12-05">2029年12月5日</time></td>
-                </tr>
-                <tr>
-                  <td>Nobivac L4</td>
-                  <td class="vax-col-batch"><span class="vax-batch-kind">Lot</span> A476A01</td>
-                  <td>06-2027</td>
-                  <td><time datetime="2027-12-05">2027年12月5日</time></td>
-                </tr>
-                <tr class="vax-visit-start vax-visit-alt">
-                  <th scope="row" rowspan="2"><time datetime="2025-11-22">2025年11月22日</time></th>
-                  <td>Nobivac DHPPi</td>
-                  <td class="vax-col-batch"><span class="vax-batch-kind">Batch</span> A800A01</td>
-                  <td>07-2026</td>
-                  <td rowspan="2">4.6kg</td>
-                  <td rowspan="2">DR. YUEN TING DOROTHY CHEUNG</td>
-                  <td rowspan="2"><time datetime="2026-11">2026年11月</time></td>
-                </tr>
-                <tr class="vax-visit-alt">
-                  <td>Nobivac L4</td>
-                  <td class="vax-col-batch"><span class="vax-batch-kind">Lot</span> A445A01</td>
-                  <td>11-2026</td>
-                </tr>
-                <tr class="vax-visit-start">
-                  <th scope="row" rowspan="2"><time datetime="2025-10-25">2025年10月25日</time></th>
-                  <td>Nobivac DHPPi</td>
-                  <td class="vax-col-batch"><span class="vax-batch-kind">Batch</span> A788F01</td>
-                  <td>被下一張貼紙遮住，睇唔清</td>
-                  <td rowspan="2">4.5kg</td>
-                  <td rowspan="2">DR. YUEN TING DOROTHY CHEUNG</td>
-                  <td rowspan="2"><time datetime="2025-11-25">2025年11月25日</time></td>
-                </tr>
-                <tr>
-                  <td>Nobivac L4</td>
-                  <td class="vax-col-batch"><span class="vax-batch-kind">Lot</span> A419A01</td>
-                  <td>03-2026</td>
-                </tr>
-                <tr class="vax-visit-start vax-visit-alt">
-                  <th scope="row" rowspan="2"><time datetime="2024-11-13">2024年11月13日</time></th>
-                  <td>Nobivac DHPPi</td>
-                  <td class="vax-col-batch"><span class="vax-batch-kind">Batch</span> A788F01</td>
-                  <td>05-2026</td>
-                  <td rowspan="2">4.9kg</td>
-                  <td rowspan="2">DR. KA YUNG WONG</td>
-                  <td rowspan="2"><time datetime="2024-12-13">2024年12月13日</time></td>
-                </tr>
-                <tr class="vax-visit-alt">
-                  <td>Nobivac L4</td>
-                  <td class="vax-col-batch"><span class="vax-batch-kind">Lot</span> A386A01</td>
-                  <td>06-2025</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3 class="profile-list-label" id="vax-boosters-title">下次加強針</h3>
-          <ul class="vax-booster-list" id="vax-booster-list" aria-labelledby="vax-boosters-title">
-            <li>
-              <div class="vax-booster-main">
-                <time datetime="2027-12-05">2027年12月5日 · 週日</time>
-                <span class="vax-booster-name">Nobivac L4</span>
-              </div>
-              <p class="vax-booster-interval">根據呢張針卡，大約每 1 年一劑</p>
-            </li>
-            <li>
-              <div class="vax-booster-main">
-                <time datetime="2029-12-05">2029年12月5日 · 週三</time>
-                <span class="vax-booster-name">Nobivac DHPPi</span>
-              </div>
-              <p class="vax-booster-interval">根據呢張針卡，大約每 3 年一劑</p>
-            </li>
-          </ul>
-        </div>
       </div>
     </section>
 
@@ -7505,6 +7294,231 @@
         <div class="gallery-grid" data-gallery-grid></div>
         <div class="gallery-more-wrap" data-gallery-more-wrap hidden>
           <button type="button" class="btn btn-ghost gallery-more-btn" data-gallery-more>顯示更多</button>
+        </div>
+      </div>
+    </section>
+
+    </div>
+
+    <!-- 資料 -->
+    <section class="section section-alt" id="profile" aria-labelledby="profile-title">
+      <div class="container">
+        <p class="page-back"><a href="#about">← 返回首頁</a></p>
+        <header class="section-header">
+          <p class="eyebrow">資料</p>
+          <h2 id="profile-title">資料</h2>
+        </header>
+
+        <div class="profile-panel">
+          <dl class="profile-facts">
+            <div>
+              <dt>名字</dt>
+              <dd>Simba</dd>
+            </div>
+            <div>
+              <dt>品種</dt>
+              <dd>灰色玩具貴賓</dd>
+            </div>
+            <div>
+              <dt>出生日期</dt>
+              <dd>2022年5月6日</dd>
+            </div>
+            <div>
+              <dt>性別</dt>
+              <dd>公</dd>
+            </div>
+            <div>
+              <dt>晶片</dt>
+              <dd>AVID * 606 * 059 * 622.</dd>
+            </div>
+            <div>
+              <dt>角色</dt>
+              <dd>家裡的小太陽</dd>
+            </div>
+            <div>
+              <dt>最愛</dt>
+              <dd>散步、摸頭、午睡</dd>
+            </div>
+          </dl>
+
+          <p class="profile-jump"><a href="#vaccination">查看針卡 →</a></p>
+
+          <h3 class="profile-list-label" id="profile-weights-title">重量</h3>
+          <ul class="profile-weight-list" id="profile-weight-list" aria-labelledby="profile-weights-title">
+            <li>
+              <time datetime="2026-12-05">2026年12月5日 · 週六</time>
+              <span class="profile-weight">4.35kg</span>
+            </li>
+            <li>
+              <time datetime="2025-11-22">2025年11月22日 · 週六</time>
+              <span class="profile-weight">4.6kg</span>
+            </li>
+            <li>
+              <time datetime="2025-10-25">2025年10月25日 · 週六</time>
+              <span class="profile-weight">4.5kg</span>
+            </li>
+            <li>
+              <time datetime="2024-11-13">2024年11月13日 · 週三</time>
+              <span class="profile-weight">4.9kg</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 針卡 -->
+    <section class="section" id="vaccination" aria-labelledby="vaccination-title">
+      <div class="container">
+        <p class="page-back"><a href="#about">← 返回首頁</a></p>
+        <header class="section-header">
+          <p class="eyebrow">針卡</p>
+          <h2 id="vaccination-title">針卡</h2>
+        </header>
+
+        <div class="vax-panel" id="vaccination-panel">
+          <div class="vax-card-photos" id="vax-card-photos">
+            <figure class="vax-card-photo">
+              <figcaption>2026年12月5日</figcaption>
+              <img
+                src="images/simba-vaccination-card-2026-12-05.jpg"
+                alt="Simba 針卡（2026年12月5日）"
+                width="1600"
+                height="920"
+                loading="lazy"
+              />
+            </figure>
+            <figure class="vax-card-photo">
+              <figcaption>2024年至2025年</figcaption>
+              <img
+                src="images/simba-vaccination-card-2024-2025.jpg"
+                alt="Simba 針卡（2024年至2025年）"
+                width="1800"
+                height="1177"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+
+          <h3 class="profile-list-label" id="vax-records-title">已打疫苗</h3>
+
+          <div class="vax-legend" id="vax-legend">
+            <article class="vax-legend-card">
+              <h4>Nobivac DHPPi</h4>
+              <p class="vax-what">這是一針預防四種狗用病毒的疫苗。</p>
+              <p class="vax-covers-label">有乜用</p>
+              <p class="vax-purpose-intro">打咗可幫助預防：</p>
+              <ul class="vax-covers">
+                <li><strong class="vax-cover-name">狗瘟熱（Distemper）</strong>：嚴重病毒病，可影響呼吸道、腸胃同神經系統</li>
+                <li><strong class="vax-cover-name">肝炎（Hepatitis）</strong>：傳染性肝炎，可影響肝臟</li>
+                <li><strong class="vax-cover-name">副流行性感冒（Parainfluenza）</strong>：呼吸道感染，常同「狗咳」有關</li>
+                <li><strong class="vax-cover-name">腸炎（細小病毒）（Parvovirus）</strong>：嚴重腸胃炎，幼犬尤其危險</li>
+              </ul>
+              <p class="vax-covers-label">幾耐打一劑</p>
+              <p class="vax-interval">根據呢張針卡，今次 2026年12月5日打完，下次加強針係 2029年12月5日，即大約每 3 年打一劑。</p>
+            </article>
+            <article class="vax-legend-card">
+              <h4>Nobivac L4</h4>
+              <p class="vax-what">這是一針預防鉤端螺旋體病的疫苗（四價）。</p>
+              <p class="vax-covers-label">有乜用</p>
+              <p class="vax-purpose">打咗可幫助預防鉤端螺旋體菌感染；呢種細菌可經受污染的水或動物尿液傳播，可令狗發燒、影響肝腎，人亦有機會受感染。</p>
+              <p class="vax-covers-label">幾耐打一劑</p>
+              <p class="vax-interval">根據呢張針卡，今次 2026年12月5日打完，下次加強針係 2027年12月5日，即大約每 1 年打一劑。</p>
+            </article>
+          </div>
+
+          <div class="vax-table-wrap" id="vax-record-list">
+            <table class="vax-table">
+              <caption class="vax-table-caption">打針記錄</caption>
+              <thead>
+                <tr>
+                  <th scope="col">日期</th>
+                  <th scope="col">疫苗</th>
+                  <th scope="col">批次 / Lot</th>
+                  <th scope="col">有效期</th>
+                  <th scope="col">診所體重</th>
+                  <th scope="col">獸醫</th>
+                  <th scope="col">下次加強針</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="vax-visit-start">
+                  <th scope="row" rowspan="2"><time datetime="2026-12-05">2026年12月5日</time></th>
+                  <td>Nobivac DHPPi</td>
+                  <td class="vax-col-batch"><span class="vax-batch-kind">Batch</span> A858A01</td>
+                  <td>04-2028</td>
+                  <td rowspan="2">4.4kg</td>
+                  <td rowspan="2">DR. YUEN TING DOROTHY CHEUNG</td>
+                  <td><time datetime="2029-12-05">2029年12月5日</time></td>
+                </tr>
+                <tr>
+                  <td>Nobivac L4</td>
+                  <td class="vax-col-batch"><span class="vax-batch-kind">Lot</span> A476A01</td>
+                  <td>06-2027</td>
+                  <td><time datetime="2027-12-05">2027年12月5日</time></td>
+                </tr>
+                <tr class="vax-visit-start vax-visit-alt">
+                  <th scope="row" rowspan="2"><time datetime="2025-11-22">2025年11月22日</time></th>
+                  <td>Nobivac DHPPi</td>
+                  <td class="vax-col-batch"><span class="vax-batch-kind">Batch</span> A800A01</td>
+                  <td>07-2026</td>
+                  <td rowspan="2">4.6kg</td>
+                  <td rowspan="2">DR. YUEN TING DOROTHY CHEUNG</td>
+                  <td rowspan="2"><time datetime="2026-11">2026年11月</time></td>
+                </tr>
+                <tr class="vax-visit-alt">
+                  <td>Nobivac L4</td>
+                  <td class="vax-col-batch"><span class="vax-batch-kind">Lot</span> A445A01</td>
+                  <td>11-2026</td>
+                </tr>
+                <tr class="vax-visit-start">
+                  <th scope="row" rowspan="2"><time datetime="2025-10-25">2025年10月25日</time></th>
+                  <td>Nobivac DHPPi</td>
+                  <td class="vax-col-batch"><span class="vax-batch-kind">Batch</span> A788F01</td>
+                  <td>被下一張貼紙遮住，睇唔清</td>
+                  <td rowspan="2">4.5kg</td>
+                  <td rowspan="2">DR. YUEN TING DOROTHY CHEUNG</td>
+                  <td rowspan="2"><time datetime="2025-11-25">2025年11月25日</time></td>
+                </tr>
+                <tr>
+                  <td>Nobivac L4</td>
+                  <td class="vax-col-batch"><span class="vax-batch-kind">Lot</span> A419A01</td>
+                  <td>03-2026</td>
+                </tr>
+                <tr class="vax-visit-start vax-visit-alt">
+                  <th scope="row" rowspan="2"><time datetime="2024-11-13">2024年11月13日</time></th>
+                  <td>Nobivac DHPPi</td>
+                  <td class="vax-col-batch"><span class="vax-batch-kind">Batch</span> A788F01</td>
+                  <td>05-2026</td>
+                  <td rowspan="2">4.9kg</td>
+                  <td rowspan="2">DR. KA YUNG WONG</td>
+                  <td rowspan="2"><time datetime="2024-12-13">2024年12月13日</time></td>
+                </tr>
+                <tr class="vax-visit-alt">
+                  <td>Nobivac L4</td>
+                  <td class="vax-col-batch"><span class="vax-batch-kind">Lot</span> A386A01</td>
+                  <td>06-2025</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="profile-list-label" id="vax-boosters-title">下次加強針</h3>
+          <ul class="vax-booster-list" id="vax-booster-list" aria-labelledby="vax-boosters-title">
+            <li>
+              <div class="vax-booster-main">
+                <time datetime="2027-12-05">2027年12月5日 · 週日</time>
+                <span class="vax-booster-name">Nobivac L4</span>
+              </div>
+              <p class="vax-booster-interval">根據呢張針卡，大約每 1 年一劑</p>
+            </li>
+            <li>
+              <div class="vax-booster-main">
+                <time datetime="2029-12-05">2029年12月5日 · 週三</time>
+                <span class="vax-booster-name">Nobivac DHPPi</span>
+              </div>
+              <p class="vax-booster-interval">根據呢張針卡，大約每 3 年一劑</p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

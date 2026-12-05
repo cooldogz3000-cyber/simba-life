@@ -1392,6 +1392,69 @@
     }
   }
 
+
+  var INFO_VIEWS = { profile: true, vaccination: true };
+
+  function viewFromHash() {
+    var h = (location.hash || "").replace(/^#/, "").split("?")[0];
+    return INFO_VIEWS[h] ? h : "home";
+  }
+
+  function applyInfoView() {
+    var view = viewFromHash();
+    var root = document.documentElement;
+    if (root.getAttribute("data-view") !== view) {
+      root.setAttribute("data-view", view);
+    }
+
+    var links = document.querySelectorAll(".nav a");
+    Array.prototype.forEach.call(links, function (a) {
+      var href = (a.getAttribute("href") || "").replace(/^#/, "");
+      if (view !== "home" && href === view) {
+        a.setAttribute("aria-current", "page");
+      } else {
+        a.removeAttribute("aria-current");
+      }
+    });
+
+    var home = document.getElementById("home");
+    var profile = document.getElementById("profile");
+    var vax = document.getElementById("vaccination");
+    if (home) home.setAttribute("aria-hidden", view === "home" ? "false" : "true");
+    if (profile) profile.setAttribute("aria-hidden", view === "profile" ? "false" : "true");
+    if (vax) vax.setAttribute("aria-hidden", view === "vaccination" ? "false" : "true");
+
+    if (view !== "home") {
+      window.scrollTo(0, 0);
+      var page = document.getElementById(view);
+      if (page) {
+        var heading = page.querySelector("h2");
+        if (heading) {
+          if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+          try {
+            heading.focus({ preventScroll: true });
+          } catch (err) {}
+        }
+      }
+      return;
+    }
+
+    var targetId = (location.hash || "").replace(/^#/, "").split("?")[0];
+    if (!targetId || targetId === "top") {
+      window.scrollTo(0, 0);
+    } else {
+      window.requestAnimationFrame(function () {
+        var el = document.getElementById(targetId);
+        if (el) el.scrollIntoView();
+      });
+    }
+  }
+
+  function initInfoPages() {
+    applyInfoView();
+    window.addEventListener("hashchange", applyInfoView);
+  }
+
   function initProfile() {
     var list = document.getElementById("profile-weight-list");
     var factsEl = document.querySelector(".profile-facts");
@@ -1450,6 +1513,7 @@
   }
 
   function boot() {
+    initInfoPages();
     initProfile();
     initMediaMonth();
     initGallery();
