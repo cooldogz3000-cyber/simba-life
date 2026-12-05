@@ -1756,6 +1756,177 @@ code {
 
 @media (max-width: 640px) {
   .nav a {
-    padding: 0.3rem 0.48rem;
+    padding: 0.28rem 0.4rem;
+    font-size: 0.74rem;
   }
 }
+
+
+.profile-jump {
+  margin: -1.1rem 0 2rem;
+  text-align: right;
+  font-size: 0.88rem;
+}
+
+.profile-jump a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.profile-jump a:hover {
+  text-decoration: underline;
+}
+
+/* —— 針卡 —— */
+.vax-panel {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.vax-card-photo {
+  margin: 0 0 2rem;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--warm-line);
+  background: var(--bg-elevated);
+}
+
+.vax-card-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.vax-record-list,
+.vax-booster-list {
+  list-style: none;
+  margin: 0 0 2.25rem;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.vax-record {
+  margin: 0;
+  padding: 1.2rem 1.35rem 1.3rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--warm-line);
+  border-radius: var(--radius-sm);
+}
+
+.vax-record-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.vax-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.vax-given {
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.vax-meta {
+  margin: 0 0 0.95rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.vax-covers-label {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.vax-covers {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.vax-covers li {
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.45rem;
+  background: rgba(0, 0, 0, 0.03);
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.vax-details {
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.vax-details > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.vax-details dt {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.vax-details dd {
+  margin: 0;
+  text-align: right;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.vax-booster-list {
+  background: var(--bg-elevated);
+  border: 1px solid var(--warm-line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  gap: 0;
+}
+
+.vax-booster-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 1.35rem;
+  border-bottom: 1px solid var(--warm-line);
+}
+
+.vax-booster-list li:last-child {
+  border-bottom: none;
+}
+
+.vax-booster-list time {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.vax-booster-name {
+  flex: 0 0 auto;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+

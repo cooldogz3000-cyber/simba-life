@@ -1045,10 +1045,126 @@
 
 
 
+  function renderVaccinations(data) {
+    var vax = data && data.vaccinations ? data.vaccinations : null;
+    if (!vax) return;
+
+    var photo = document.querySelector(".vax-card-photo img");
+    if (photo && vax.cardImage) {
+      photo.setAttribute("src", vax.cardImage);
+      if (vax.cardAlt) photo.setAttribute("alt", vax.cardAlt);
+    }
+
+    var recordList = document.getElementById("vax-record-list");
+    var records = Array.isArray(vax.records) ? vax.records.slice() : [];
+    if (recordList && records.length) {
+      recordList.innerHTML = "";
+      records.forEach(function (rec) {
+        if (!rec || !rec.name) return;
+        var li = document.createElement("li");
+        li.className = "vax-record";
+
+        var head = document.createElement("div");
+        head.className = "vax-record-head";
+        var name = document.createElement("strong");
+        name.className = "vax-name";
+        name.textContent = rec.name;
+        head.appendChild(name);
+        if (rec.given) {
+          var given = document.createElement("span");
+          given.className = "vax-given";
+          given.textContent = rec.given;
+          head.appendChild(given);
+        }
+        li.appendChild(head);
+
+        var meta = document.createElement("p");
+        meta.className = "vax-meta";
+        if (rec.date) {
+          var t = document.createElement("time");
+          t.setAttribute("datetime", rec.date);
+          t.textContent = formatDayLabel(rec.date);
+          meta.appendChild(t);
+        }
+        if (rec.clinicWeight) {
+          meta.appendChild(document.createTextNode(" · 診所重量 " + rec.clinicWeight));
+        }
+        li.appendChild(meta);
+
+        var covers = Array.isArray(rec.covers) ? rec.covers : [];
+        if (covers.length) {
+          var coversLabel = document.createElement("p");
+          coversLabel.className = "vax-covers-label";
+          coversLabel.textContent = "覆蓋";
+          li.appendChild(coversLabel);
+          var coversUl = document.createElement("ul");
+          coversUl.className = "vax-covers";
+          covers.forEach(function (c) {
+            var item = document.createElement("li");
+            item.textContent = c;
+            coversUl.appendChild(item);
+          });
+          li.appendChild(coversUl);
+        }
+
+        var details = document.createElement("dl");
+        details.className = "vax-details";
+        function addDetail(label, valueNode) {
+          if (!label || !valueNode) return;
+          var row = document.createElement("div");
+          var dt = document.createElement("dt");
+          dt.textContent = label;
+          var dd = document.createElement("dd");
+          if (typeof valueNode === "string") dd.textContent = valueNode;
+          else dd.appendChild(valueNode);
+          row.appendChild(dt);
+          row.appendChild(dd);
+          details.appendChild(row);
+        }
+        if (rec.batch) addDetail(rec.batchLabel || "Batch", rec.batch);
+        if (rec.expiry) addDetail("有效期", rec.expiry);
+        if (vax.vet) addDetail("獸醫", vax.vet);
+        if (rec.boosterDate) {
+          var bt = document.createElement("time");
+          bt.setAttribute("datetime", rec.boosterDate);
+          bt.textContent = formatDayLabel(rec.boosterDate);
+          addDetail("下次加強針", bt);
+        }
+        li.appendChild(details);
+        recordList.appendChild(li);
+      });
+    }
+
+    var boosterList = document.getElementById("vax-booster-list");
+    if (boosterList && records.length) {
+      var boosters = records
+        .filter(function (rec) { return rec && rec.boosterDate && rec.name; })
+        .slice()
+        .sort(function (a, b) {
+          if (a.boosterDate === b.boosterDate) return 0;
+          return a.boosterDate < b.boosterDate ? -1 : 1;
+        });
+      boosterList.innerHTML = "";
+      boosters.forEach(function (rec) {
+        var li = document.createElement("li");
+        var time = document.createElement("time");
+        time.setAttribute("datetime", rec.boosterDate);
+        time.textContent = formatDayLabel(rec.boosterDate);
+        var span = document.createElement("span");
+        span.className = "vax-booster-name";
+        span.textContent = rec.name;
+        li.appendChild(time);
+        li.appendChild(span);
+        boosterList.appendChild(li);
+      });
+    }
+  }
+
   function initProfile() {
     var list = document.getElementById("profile-weight-list");
     var factsEl = document.querySelector(".profile-facts");
-    if (!list && !factsEl) return;
+    var vaxPanel = document.getElementById("vaccination-panel");
+    if (!list && !factsEl && !vaxPanel) return;
 
     fetch("profile.json", { cache: "no-cache" })
       .then(function (res) {
@@ -1093,6 +1209,8 @@
             factsEl.appendChild(row);
           });
         }
+
+        renderVaccinations(data);
       })
       .catch(function (err) {
         console.warn(err);

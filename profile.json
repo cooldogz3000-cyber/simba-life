@@ -1,12 +1,78 @@
 {
   "facts": [
-    { "label": "名字", "value": "Simba" },
-    { "label": "品種", "value": "灰色玩具貴賓" },
-    { "label": "角色", "value": "家裡的小太陽" },
-    { "label": "最愛", "value": "散步、摸頭、午睡" }
+    {
+      "label": "名字",
+      "value": "Simba"
+    },
+    {
+      "label": "品種",
+      "value": "灰色玩具貴賓"
+    },
+    {
+      "label": "出生日期",
+      "value": "2022年5月6日"
+    },
+    {
+      "label": "性別",
+      "value": "公"
+    },
+    {
+      "label": "晶片",
+      "value": "AVID * 606 * 059 * 622."
+    },
+    {
+      "label": "角色",
+      "value": "家裡的小太陽"
+    },
+    {
+      "label": "最愛",
+      "value": "散步、摸頭、午睡"
+    }
   ],
   "weights": [
-    { "date": "2026-12-05", "weight": "4.35kg" },
-    { "date": "2026-11-22", "weight": "4.6kg" }
-  ]
+    {
+      "date": "2026-12-05",
+      "weight": "4.35kg"
+    },
+    {
+      "date": "2026-11-22",
+      "weight": "4.6kg"
+    }
+  ],
+  "vaccinations": {
+    "cardImage": "images/simba-vaccination-card-2026-12-05.jpg",
+    "cardAlt": "Simba 針卡（2026年12月5日）",
+    "vet": "DR. YUEN TING DOROTHY CHEUNG",
+    "records": [
+      {
+        "date": "2026-12-05",
+        "name": "Nobivac DHPPi",
+        "given": "DHPPi",
+        "batchLabel": "Batch",
+        "batch": "A858A01",
+        "expiry": "04-2028",
+        "clinicWeight": "4.4kg",
+        "boosterDate": "2029-12-05",
+        "covers": [
+          "狗瘟熱 Distemper",
+          "肝炎 Hepatitis",
+          "副流行性感冒 Parainfluenza",
+          "腸炎 Parvovirus"
+        ]
+      },
+      {
+        "date": "2026-12-05",
+        "name": "Nobivac L4",
+        "given": "L4",
+        "batchLabel": "Lot",
+        "batch": "A476A01",
+        "expiry": "06-2027",
+        "clinicWeight": "4.4kg",
+        "boosterDate": "2027-12-05",
+        "covers": [
+          "鉤端螺旋體 Leptospira"
+        ]
+      }
+    ]
+  }
 }
