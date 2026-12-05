@@ -1044,7 +1044,63 @@
   }
 
 
+
+  function initProfile() {
+    var list = document.getElementById("profile-weight-list");
+    var factsEl = document.querySelector(".profile-facts");
+    if (!list && !factsEl) return;
+
+    fetch("profile.json", { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("profile.json " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var weights = data && Array.isArray(data.weights) ? data.weights.slice() : [];
+        weights.sort(function (a, b) {
+          if (a.date === b.date) return 0;
+          return a.date < b.date ? 1 : -1;
+        });
+        if (list && weights.length) {
+          list.innerHTML = "";
+          weights.forEach(function (row) {
+            if (!row || !row.date || !row.weight) return;
+            var li = document.createElement("li");
+            var time = document.createElement("time");
+            time.setAttribute("datetime", row.date);
+            time.textContent = formatDayLabel(row.date);
+            var w = document.createElement("span");
+            w.className = "profile-weight";
+            w.textContent = row.weight;
+            li.appendChild(time);
+            li.appendChild(w);
+            list.appendChild(li);
+          });
+        }
+
+        var facts = data && Array.isArray(data.facts) ? data.facts : [];
+        if (factsEl && facts.length) {
+          factsEl.innerHTML = "";
+          facts.forEach(function (fact) {
+            if (!fact || !fact.label || !fact.value) return;
+            var row = document.createElement("div");
+            var dt = document.createElement("dt");
+            dt.textContent = fact.label;
+            var dd = document.createElement("dd");
+            dd.textContent = fact.value;
+            row.appendChild(dt);
+            row.appendChild(dd);
+            factsEl.appendChild(row);
+          });
+        }
+      })
+      .catch(function (err) {
+        console.warn(err);
+      });
+  }
+
   function boot() {
+    initProfile();
     initMediaMonth();
     initGallery();
     function startEngagement() {

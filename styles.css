@@ -1656,3 +1656,106 @@ code {
 .timeline-card h3 + p {
   margin-bottom: 0;
 }
+
+
+/* —— 資料：基本資料 + 重量列表 —— */
+.section,
+.hero {
+  scroll-margin-top: 4.5rem;
+}
+
+.profile-panel {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.profile-facts {
+  margin: 0 0 2.25rem;
+  padding: 0.35rem 0;
+  display: grid;
+  gap: 0;
+}
+
+.profile-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--warm-line);
+}
+
+.profile-facts > div:first-child {
+  border-top: 1px solid var(--warm-line);
+}
+
+.profile-facts dt {
+  margin: 0;
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.profile-facts dd {
+  margin: 0;
+  text-align: right;
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.profile-list-label {
+  margin: 0 0 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.profile-weight-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--warm-line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.profile-weight-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 1.35rem;
+  border-bottom: 1px solid var(--warm-line);
+}
+
+.profile-weight-list li:last-child {
+  border-bottom: none;
+}
+
+.profile-weight-list time {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.profile-weight {
+  flex: 0 0 auto;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .nav a {
+    padding: 0.3rem 0.48rem;
+  }
+}

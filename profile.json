@@ -1,0 +1,12 @@
+{
+  "facts": [
+    { "label": "名字", "value": "Simba" },
+    { "label": "品種", "value": "灰色玩具貴賓" },
+    { "label": "角色", "value": "家裡的小太陽" },
+    { "label": "最愛", "value": "散步、摸頭、午睡" }
+  ],
+  "weights": [
+    { "date": "2026-12-05", "weight": "4.4kg" },
+    { "date": "2026-11-22", "weight": "4.6kg" }
+  ]
+}
