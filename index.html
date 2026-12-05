@@ -115,6 +115,18 @@
               <time datetime="2026-11-22">2026年11月22日 · 週日</time>
               <span class="profile-weight">4.6kg</span>
             </li>
+            <li>
+              <time datetime="2025-11-22">2025年11月22日 · 週六</time>
+              <span class="profile-weight">4.6kg</span>
+            </li>
+            <li>
+              <time datetime="2025-10-25">2025年10月25日 · 週六</time>
+              <span class="profile-weight">4.5kg</span>
+            </li>
+            <li>
+              <time datetime="2024-11-13">2024年11月13日 · 週三</time>
+              <span class="profile-weight">4.9kg</span>
+            </li>
           </ul>
         </div>
       </div>
@@ -129,61 +141,227 @@
         </header>
 
         <div class="vax-panel" id="vaccination-panel">
-          <figure class="vax-card-photo">
-            <img
-              src="images/simba-vaccination-card-2026-12-05.jpg"
-              alt="Simba 針卡（2026年12月5日）"
-              width="1600"
-              height="920"
-              loading="lazy"
-            />
-          </figure>
+          <div class="vax-card-photos" id="vax-card-photos">
+            <figure class="vax-card-photo">
+              <figcaption>2026年12月5日</figcaption>
+              <img
+                src="images/simba-vaccination-card-2026-12-05.jpg"
+                alt="Simba 針卡（2026年12月5日）"
+                width="1600"
+                height="920"
+                loading="lazy"
+              />
+            </figure>
+            <figure class="vax-card-photo">
+              <figcaption>2024年至2025年</figcaption>
+              <img
+                src="images/simba-vaccination-card-2024-2025.jpg"
+                alt="Simba 針卡（2024年至2025年）"
+                width="1800"
+                height="1177"
+                loading="lazy"
+              />
+            </figure>
+          </div>
 
           <h3 class="profile-list-label" id="vax-records-title">已打疫苗</h3>
-          <ul class="vax-record-list" id="vax-record-list" aria-labelledby="vax-records-title">
-            <li class="vax-record">
-              <div class="vax-record-head">
-                <strong class="vax-name">Nobivac DHPPi</strong>
-                <span class="vax-given">DHPPi</span>
-              </div>
-              <p class="vax-meta"><time datetime="2026-12-05">2026年12月5日 · 週六</time> · 診所重量 4.4kg</p>
-              <p class="vax-what">這是一針預防四種狗用病毒的疫苗。</p>
-              <p class="vax-covers-label">有乜用</p>
-              <p class="vax-purpose-intro">打咗可幫助預防：</p>
-              <ul class="vax-covers">
-                <li><strong class="vax-cover-name">狗瘟熱（Distemper）</strong>：嚴重病毒病，可影響呼吸道、腸胃同神經系統</li>
-                <li><strong class="vax-cover-name">肝炎（Hepatitis）</strong>：傳染性肝炎，可影響肝臟</li>
-                <li><strong class="vax-cover-name">副流行性感冒（Parainfluenza）</strong>：呼吸道感染，常同「狗咳」有關</li>
-                <li><strong class="vax-cover-name">腸炎（細小病毒）（Parvovirus）</strong>：嚴重腸胃炎，幼犬尤其危險</li>
+          <div class="vax-visit-list" id="vax-record-list" aria-labelledby="vax-records-title">
+            <section class="vax-visit">
+              <header class="vax-visit-head">
+                <h4 class="vax-visit-date"><time datetime="2026-12-05">2026年12月5日 · 週六</time></h4>
+                <p class="vax-visit-meta">診所重量 4.4kg · DR. YUEN TING DOROTHY CHEUNG</p>
+              </header>
+              <ul class="vax-record-list">
+                <li class="vax-record">
+                  <div class="vax-record-head">
+                    <strong class="vax-name">Nobivac DHPPi</strong>
+                    <span class="vax-given">DHPPi</span>
+                  </div>
+                  <p class="vax-what">這是一針預防四種狗用病毒的疫苗。</p>
+                  <p class="vax-covers-label">有乜用</p>
+                  <p class="vax-purpose-intro">打咗可幫助預防：</p>
+                  <ul class="vax-covers">
+                    <li><strong class="vax-cover-name">狗瘟熱（Distemper）</strong>：嚴重病毒病，可影響呼吸道、腸胃同神經系統</li>
+                    <li><strong class="vax-cover-name">肝炎（Hepatitis）</strong>：傳染性肝炎，可影響肝臟</li>
+                    <li><strong class="vax-cover-name">副流行性感冒（Parainfluenza）</strong>：呼吸道感染，常同「狗咳」有關</li>
+                    <li><strong class="vax-cover-name">腸炎（細小病毒）（Parvovirus）</strong>：嚴重腸胃炎，幼犬尤其危險</li>
+                  </ul>
+                  <p class="vax-covers-label">幾耐打一劑</p>
+                  <p class="vax-interval">根據呢張針卡，今次 2026年12月5日打完，下次加強針係 2029年12月5日，即大約每 3 年打一劑。</p>
+                  <dl class="vax-details">
+                    <div><dt>Batch</dt><dd>A858A01</dd></div>
+                    <div><dt>有效期</dt><dd>04-2028</dd></div>
+                    <div><dt>獸醫</dt><dd>DR. YUEN TING DOROTHY CHEUNG</dd></div>
+                    <div><dt>下次加強針</dt><dd><time datetime="2029-12-05">2029年12月5日</time></dd></div>
+                  </dl>
+                </li>
+                <li class="vax-record">
+                  <div class="vax-record-head">
+                    <strong class="vax-name">Nobivac L4</strong>
+                    <span class="vax-given">L4</span>
+                  </div>
+                  <p class="vax-what">這是一針預防鉤端螺旋體病的疫苗（四價）。</p>
+                  <p class="vax-covers-label">有乜用</p>
+                  <p class="vax-purpose">打咗可幫助預防鉤端螺旋體菌感染；呢種細菌可經受污染的水或動物尿液傳播，可令狗發燒、影響肝腎，人亦有機會受感染。</p>
+                  <p class="vax-covers-label">幾耐打一劑</p>
+                  <p class="vax-interval">根據呢張針卡，今次 2026年12月5日打完，下次加強針係 2027年12月5日，即大約每 1 年打一劑。</p>
+                  <dl class="vax-details">
+                    <div><dt>Lot</dt><dd>A476A01</dd></div>
+                    <div><dt>有效期</dt><dd>06-2027</dd></div>
+                    <div><dt>獸醫</dt><dd>DR. YUEN TING DOROTHY CHEUNG</dd></div>
+                    <div><dt>下次加強針</dt><dd><time datetime="2027-12-05">2027年12月5日</time></dd></div>
+                  </dl>
+                </li>
               </ul>
-              <p class="vax-covers-label">幾耐打一劑</p>
-              <p class="vax-interval">根據呢張針卡，今次 2026年12月5日打完，下次加強針係 2029年12月5日，即大約每 3 年打一劑。</p>
-              <dl class="vax-details">
-                <div><dt>Batch</dt><dd>A858A01</dd></div>
-                <div><dt>有效期</dt><dd>04-2028</dd></div>
-                <div><dt>獸醫</dt><dd>DR. YUEN TING DOROTHY CHEUNG</dd></div>
-                <div><dt>下次加強針</dt><dd><time datetime="2029-12-05">2029年12月5日</time></dd></div>
-              </dl>
-            </li>
-            <li class="vax-record">
-              <div class="vax-record-head">
-                <strong class="vax-name">Nobivac L4</strong>
-                <span class="vax-given">L4</span>
-              </div>
-              <p class="vax-meta"><time datetime="2026-12-05">2026年12月5日 · 週六</time> · 診所重量 4.4kg</p>
-              <p class="vax-what">這是一針預防鉤端螺旋體病的疫苗（四價）。</p>
-              <p class="vax-covers-label">有乜用</p>
-              <p class="vax-purpose">打咗可幫助預防鉤端螺旋體菌感染；呢種細菌可經受污染的水或動物尿液傳播，可令狗發燒、影響肝腎，人亦有機會受感染。</p>
-              <p class="vax-covers-label">幾耐打一劑</p>
-              <p class="vax-interval">根據呢張針卡，今次 2026年12月5日打完，下次加強針係 2027年12月5日，即大約每 1 年打一劑。</p>
-              <dl class="vax-details">
-                <div><dt>Lot</dt><dd>A476A01</dd></div>
-                <div><dt>有效期</dt><dd>06-2027</dd></div>
-                <div><dt>獸醫</dt><dd>DR. YUEN TING DOROTHY CHEUNG</dd></div>
-                <div><dt>下次加強針</dt><dd><time datetime="2027-12-05">2027年12月5日</time></dd></div>
-              </dl>
-            </li>
-          </ul>
+            </section>
+
+            <section class="vax-visit">
+              <header class="vax-visit-head">
+                <h4 class="vax-visit-date"><time datetime="2025-11-22">2025年11月22日 · 週六</time></h4>
+                <p class="vax-visit-meta">打針：DHPPi L · 診所重量 4.6kg · DR. YUEN TING DOROTHY CHEUNG</p>
+              </header>
+              <ul class="vax-record-list">
+                <li class="vax-record">
+                  <div class="vax-record-head">
+                    <strong class="vax-name">Nobivac DHPPi</strong>
+                    <span class="vax-given">DHPPi</span>
+                  </div>
+                  <p class="vax-what">這是一針預防四種狗用病毒的疫苗。</p>
+                  <p class="vax-covers-label">有乜用</p>
+                  <p class="vax-purpose-intro">打咗可幫助預防：</p>
+                  <ul class="vax-covers">
+                    <li><strong class="vax-cover-name">狗瘟熱（Distemper）</strong>：嚴重病毒病，可影響呼吸道、腸胃同神經系統</li>
+                    <li><strong class="vax-cover-name">肝炎（Hepatitis）</strong>：傳染性肝炎，可影響肝臟</li>
+                    <li><strong class="vax-cover-name">副流行性感冒（Parainfluenza）</strong>：呼吸道感染，常同「狗咳」有關</li>
+                    <li><strong class="vax-cover-name">腸炎（細小病毒）（Parvovirus）</strong>：嚴重腸胃炎，幼犬尤其危險</li>
+                  </ul>
+                  <p class="vax-covers-label">幾耐打一劑</p>
+                  <p class="vax-interval">根據呢張針卡，今次 2025年11月22日打完，下次加強針係 2026年11月。</p>
+                  <dl class="vax-details">
+                    <div><dt>Batch</dt><dd>A800A01</dd></div>
+                    <div><dt>有效期</dt><dd>07-2026</dd></div>
+                    <div><dt>獸醫</dt><dd>DR. YUEN TING DOROTHY CHEUNG</dd></div>
+                    <div><dt>下次加強針</dt><dd><time datetime="2026-11">2026年11月</time></dd></div>
+                  </dl>
+                </li>
+                <li class="vax-record">
+                  <div class="vax-record-head">
+                    <strong class="vax-name">Nobivac L4</strong>
+                    <span class="vax-given">L4</span>
+                  </div>
+                  <p class="vax-what">這是一針預防鉤端螺旋體病的疫苗（四價）。</p>
+                  <p class="vax-covers-label">有乜用</p>
+                  <p class="vax-purpose">打咗可幫助預防鉤端螺旋體菌感染；呢種細菌可經受污染的水或動物尿液傳播，可令狗發燒、影響肝腎，人亦有機會受感染。</p>
+                  <p class="vax-covers-label">幾耐打一劑</p>
+                  <p class="vax-interval">根據呢張針卡，今次 2025年11月22日打完，下次加強針係 2026年11月。</p>
+                  <dl class="vax-details">
+                    <div><dt>Lot</dt><dd>A445A01</dd></div>
+                    <div><dt>有效期</dt><dd>11-2026</dd></div>
+                    <div><dt>獸醫</dt><dd>DR. YUEN TING DOROTHY CHEUNG</dd></div>
+                    <div><dt>下次加強針</dt><dd><time datetime="2026-11">2026年11月</time></dd></div>
+                  </dl>
+                </li>
+              </ul>
+            </section>
+
+            <section class="vax-visit">
+              <header class="vax-visit-head">
+                <h4 class="vax-visit-date"><time datetime="2025-10-25">2025年10月25日 · 週六</time></h4>
+                <p class="vax-visit-meta">打針：DHPPi L · 診所重量 4.5kg · DR. YUEN TING DOROTHY CHEUNG</p>
+              </header>
+              <ul class="vax-record-list">
+                <li class="vax-record">
+                  <div class="vax-record-head">
+                    <strong class="vax-name">Nobivac DHPPi</strong>
+                    <span class="vax-given">DHPPi</span>
+                  </div>
+                  <p class="vax-what">這是一針預防四種狗用病毒的疫苗。</p>
+                  <p class="vax-covers-label">有乜用</p>
+                  <p class="vax-purpose-intro">打咗可幫助預防：</p>
+                  <ul class="vax-covers">
+                    <li><strong class="vax-cover-name">狗瘟熱（Distemper）</strong>：嚴重病毒病，可影響呼吸道、腸胃同神經系統</li>
+                    <li><strong class="vax-cover-name">肝炎（Hepatitis）</strong>：傳染性肝炎，可影響肝臟</li>
+                    <li><strong class="vax-cover-name">副流行性感冒（Parainfluenza）</strong>：呼吸道感染，常同「狗咳」有關</li>
+                    <li><strong class="vax-cover-name">腸炎（細小病毒）（Parvovirus）</strong>：嚴重腸胃炎，幼犬尤其危險</li>
+                  </ul>
+                  <p class="vax-covers-label">幾耐打一劑</p>
+                  <p class="vax-interval">根據呢張針卡，今次 2025年10月25日打完，下次加強針係 2025年11月25日。</p>
+                  <dl class="vax-details">
+                    <div><dt>Batch</dt><dd>A788F01</dd></div>
+                    <div><dt>有效期</dt><dd>被下一張貼紙遮住，睇唔清</dd></div>
+                    <div><dt>獸醫</dt><dd>DR. YUEN TING DOROTHY CHEUNG</dd></div>
+                    <div><dt>下次加強針</dt><dd><time datetime="2025-11-25">2025年11月25日</time></dd></div>
+                  </dl>
+                </li>
+                <li class="vax-record">
+                  <div class="vax-record-head">
+                    <strong class="vax-name">Nobivac L4</strong>
+                    <span class="vax-given">L4</span>
+                  </div>
+                  <p class="vax-what">這是一針預防鉤端螺旋體病的疫苗（四價）。</p>
+                  <p class="vax-covers-label">有乜用</p>
+                  <p class="vax-purpose">打咗可幫助預防鉤端螺旋體菌感染；呢種細菌可經受污染的水或動物尿液傳播，可令狗發燒、影響肝腎，人亦有機會受感染。</p>
+                  <p class="vax-covers-label">幾耐打一劑</p>
+                  <p class="vax-interval">根據呢張針卡，今次 2025年10月25日打完，下次加強針係 2025年11月25日。</p>
+                  <dl class="vax-details">
+                    <div><dt>Lot</dt><dd>A419A01</dd></div>
+                    <div><dt>有效期</dt><dd>03-2026</dd></div>
+                    <div><dt>獸醫</dt><dd>DR. YUEN TING DOROTHY CHEUNG</dd></div>
+                    <div><dt>下次加強針</dt><dd><time datetime="2025-11-25">2025年11月25日</time></dd></div>
+                  </dl>
+                </li>
+              </ul>
+            </section>
+
+            <section class="vax-visit">
+              <header class="vax-visit-head">
+                <h4 class="vax-visit-date"><time datetime="2024-11-13">2024年11月13日 · 週三</time></h4>
+                <p class="vax-visit-meta">打針：DHPPi L · 診所重量 4.9kg · DR. KA YUNG WONG</p>
+              </header>
+              <ul class="vax-record-list">
+                <li class="vax-record">
+                  <div class="vax-record-head">
+                    <strong class="vax-name">Nobivac DHPPi</strong>
+                    <span class="vax-given">DHPPi</span>
+                  </div>
+                  <p class="vax-what">這是一針預防四種狗用病毒的疫苗。</p>
+                  <p class="vax-covers-label">有乜用</p>
+                  <p class="vax-purpose-intro">打咗可幫助預防：</p>
+                  <ul class="vax-covers">
+                    <li><strong class="vax-cover-name">狗瘟熱（Distemper）</strong>：嚴重病毒病，可影響呼吸道、腸胃同神經系統</li>
+                    <li><strong class="vax-cover-name">肝炎（Hepatitis）</strong>：傳染性肝炎，可影響肝臟</li>
+                    <li><strong class="vax-cover-name">副流行性感冒（Parainfluenza）</strong>：呼吸道感染，常同「狗咳」有關</li>
+                    <li><strong class="vax-cover-name">腸炎（細小病毒）（Parvovirus）</strong>：嚴重腸胃炎，幼犬尤其危險</li>
+                  </ul>
+                  <p class="vax-covers-label">幾耐打一劑</p>
+                  <p class="vax-interval">根據呢張針卡，今次 2024年11月13日打完，下次加強針係 2024年12月13日。</p>
+                  <dl class="vax-details">
+                    <div><dt>Batch</dt><dd>A788F01</dd></div>
+                    <div><dt>有效期</dt><dd>05-2026</dd></div>
+                    <div><dt>獸醫</dt><dd>DR. KA YUNG WONG</dd></div>
+                    <div><dt>下次加強針</dt><dd><time datetime="2024-12-13">2024年12月13日</time></dd></div>
+                  </dl>
+                </li>
+                <li class="vax-record">
+                  <div class="vax-record-head">
+                    <strong class="vax-name">Nobivac L4</strong>
+                    <span class="vax-given">L4</span>
+                  </div>
+                  <p class="vax-what">這是一針預防鉤端螺旋體病的疫苗（四價）。</p>
+                  <p class="vax-covers-label">有乜用</p>
+                  <p class="vax-purpose">打咗可幫助預防鉤端螺旋體菌感染；呢種細菌可經受污染的水或動物尿液傳播，可令狗發燒、影響肝腎，人亦有機會受感染。</p>
+                  <p class="vax-covers-label">幾耐打一劑</p>
+                  <p class="vax-interval">根據呢張針卡，今次 2024年11月13日打完，下次加強針係 2024年12月13日。</p>
+                  <dl class="vax-details">
+                    <div><dt>Lot</dt><dd>A386A01</dd></div>
+                    <div><dt>有效期</dt><dd>06-2025</dd></div>
+                    <div><dt>獸醫</dt><dd>DR. KA YUNG WONG</dd></div>
+                    <div><dt>下次加強針</dt><dd><time datetime="2024-12-13">2024年12月13日</time></dd></div>
+                  </dl>
+                </li>
+              </ul>
+            </section>
+          </div>
 
           <h3 class="profile-list-label" id="vax-boosters-title">下次加強針</h3>
           <ul class="vax-booster-list" id="vax-booster-list" aria-labelledby="vax-boosters-title">

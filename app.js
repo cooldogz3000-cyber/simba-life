@@ -35,18 +35,26 @@
     return y + "年" + (m0 + 1) + "月";
   }
 
-  function formatDayLabel(key) {
-    var p = key.split("-");
-    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-    return (
+  function formatDateLabel(key, withWeekday) {
+    if (!key) return "";
+    var p = String(key).split("-");
+    if (p.length < 3 || !p[2]) {
+      return Number(p[0]) + "年" + Number(p[1]) + "月";
+    }
+    var label =
       Number(p[0]) +
       "年" +
       Number(p[1]) +
       "月" +
       Number(p[2]) +
-      "日 · 週" +
-      WEEKDAYS_ZH[d.getDay()]
-    );
+      "日";
+    if (withWeekday === false) return label;
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return label + " · 週" + WEEKDAYS_ZH[d.getDay()];
+  }
+
+  function formatDayLabel(key) {
+    return formatDateLabel(key, true);
   }
 
   /** Collect dated content from the page. */
@@ -1045,155 +1053,261 @@
 
 
 
+  function mergeVaxShot(vax, visit, rec) {
+    var types = (vax && vax.vaccineTypes) || {};
+    var base = rec && rec.name && types[rec.name] ? types[rec.name] : {};
+    var out = {};
+    [base, rec].forEach(function (src) {
+      Object.keys(src).forEach(function (k) {
+        if (src[k] != null) out[k] = src[k];
+      });
+    });
+    if (visit) {
+      if (!out.date && visit.date) out.date = visit.date;
+      if (!out.clinicWeight && visit.clinicWeight) out.clinicWeight = visit.clinicWeight;
+      if (!out.vet && visit.vet) out.vet = visit.vet;
+    }
+    return out;
+  }
+
+  function isUpcomingBooster(boosterDate) {
+    if (!boosterDate) return false;
+    var now = new Date();
+    var ym =
+      now.getFullYear() +
+      "-" +
+      String(now.getMonth() + 1).padStart(2, "0");
+    var today =
+      ym + "-" + String(now.getDate()).padStart(2, "0");
+    if (/^\d{4}-\d{2}$/.test(boosterDate)) return boosterDate > ym;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(boosterDate)) return boosterDate > today;
+    return false;
+  }
+
+  function collectVaxVisits(vax) {
+    if (vax && Array.isArray(vax.visits) && vax.visits.length) {
+      return vax.visits.slice();
+    }
+    if (vax && Array.isArray(vax.records) && vax.records.length) {
+      return [{ shots: vax.records }];
+    }
+    return [];
+  }
+
+  function renderVaxShot(vax, visit, rec) {
+    rec = mergeVaxShot(vax, visit, rec);
+    if (!rec || !rec.name) return null;
+    var li = document.createElement("li");
+    li.className = "vax-record";
+
+    var head = document.createElement("div");
+    head.className = "vax-record-head";
+    var name = document.createElement("strong");
+    name.className = "vax-name";
+    name.textContent = rec.name;
+    head.appendChild(name);
+    if (rec.given) {
+      var given = document.createElement("span");
+      given.className = "vax-given";
+      given.textContent = rec.given;
+      head.appendChild(given);
+    }
+    li.appendChild(head);
+
+    if (rec.what) {
+      var what = document.createElement("p");
+      what.className = "vax-what";
+      what.textContent = rec.what;
+      li.appendChild(what);
+    }
+
+    var covers = Array.isArray(rec.covers) ? rec.covers : [];
+    if (rec.purpose || rec.purposeIntro || covers.length) {
+      var coversLabel = document.createElement("p");
+      coversLabel.className = "vax-covers-label";
+      coversLabel.textContent = rec.purposeLabel || "有乜用";
+      li.appendChild(coversLabel);
+      if (rec.purpose) {
+        var purpose = document.createElement("p");
+        purpose.className = "vax-purpose";
+        purpose.textContent = rec.purpose;
+        li.appendChild(purpose);
+      }
+      if (rec.purposeIntro) {
+        var intro = document.createElement("p");
+        intro.className = "vax-purpose-intro";
+        intro.textContent = rec.purposeIntro;
+        li.appendChild(intro);
+      }
+      if (covers.length && !rec.purpose) {
+        var coversUl = document.createElement("ul");
+        coversUl.className = "vax-covers";
+        covers.forEach(function (c) {
+          var item = document.createElement("li");
+          var text;
+          var note;
+          if (typeof c === "string") {
+            text = c;
+          } else if (c && c.name) {
+            text = c.en ? c.name + "（" + c.en + "）" : c.name;
+            note = c.note;
+          } else {
+            return;
+          }
+          if (note) {
+            var strong = document.createElement("strong");
+            strong.className = "vax-cover-name";
+            strong.textContent = text;
+            item.appendChild(strong);
+            item.appendChild(document.createTextNode("：" + note));
+          } else {
+            item.textContent = text;
+          }
+          coversUl.appendChild(item);
+        });
+        li.appendChild(coversUl);
+      }
+    }
+
+    if (rec.interval) {
+      var intervalLabel = document.createElement("p");
+      intervalLabel.className = "vax-covers-label";
+      intervalLabel.textContent = rec.intervalLabel || "幾耐打一劑";
+      li.appendChild(intervalLabel);
+      var interval = document.createElement("p");
+      interval.className = "vax-interval";
+      interval.textContent = rec.interval;
+      li.appendChild(interval);
+    }
+
+    var details = document.createElement("dl");
+    details.className = "vax-details";
+    function addDetail(label, valueNode) {
+      if (!label || !valueNode) return;
+      var row = document.createElement("div");
+      var dt = document.createElement("dt");
+      dt.textContent = label;
+      var dd = document.createElement("dd");
+      if (typeof valueNode === "string") dd.textContent = valueNode;
+      else dd.appendChild(valueNode);
+      row.appendChild(dt);
+      row.appendChild(dd);
+      details.appendChild(row);
+    }
+    if (rec.batch) addDetail(rec.batchLabel || "Batch", rec.batch);
+    if (rec.expiry) addDetail("有效期", rec.expiry);
+    else if (rec.expiryNote) addDetail("有效期", rec.expiryNote);
+    var vet = rec.vet || (visit && visit.vet) || vax.vet;
+    if (vet) addDetail("獸醫", vet);
+    if (rec.boosterDate) {
+      var bt = document.createElement("time");
+      bt.setAttribute("datetime", rec.boosterDate);
+      bt.textContent = formatDateLabel(rec.boosterDate, false);
+      addDetail("下次加強針", bt);
+    }
+    li.appendChild(details);
+    return li;
+  }
+
   function renderVaccinations(data) {
     var vax = data && data.vaccinations ? data.vaccinations : null;
     if (!vax) return;
 
-    var photo = document.querySelector(".vax-card-photo img");
-    if (photo && vax.cardImage) {
-      photo.setAttribute("src", vax.cardImage);
-      if (vax.cardAlt) photo.setAttribute("alt", vax.cardAlt);
+    var photoWrap = document.getElementById("vax-card-photos");
+    var cards = Array.isArray(vax.cards) && vax.cards.length
+      ? vax.cards
+      : vax.cardImage
+        ? [{ src: vax.cardImage, alt: vax.cardAlt || "" }]
+        : [];
+    if (photoWrap && cards.length) {
+      photoWrap.innerHTML = "";
+      cards.forEach(function (card) {
+        if (!card || !card.src) return;
+        var fig = document.createElement("figure");
+        fig.className = "vax-card-photo";
+        if (card.caption) {
+          var cap = document.createElement("figcaption");
+          cap.textContent = card.caption;
+          fig.appendChild(cap);
+        }
+        var img = document.createElement("img");
+        img.setAttribute("src", card.src);
+        img.setAttribute("alt", card.alt || "");
+        if (card.width) img.setAttribute("width", card.width);
+        if (card.height) img.setAttribute("height", card.height);
+        img.setAttribute("loading", "lazy");
+        fig.appendChild(img);
+        photoWrap.appendChild(fig);
+      });
     }
 
     var recordList = document.getElementById("vax-record-list");
-    var records = Array.isArray(vax.records) ? vax.records.slice() : [];
-    if (recordList && records.length) {
+    var visits = collectVaxVisits(vax);
+    visits.sort(function (a, b) {
+      var da = a && a.date ? a.date : "";
+      var db = b && b.date ? b.date : "";
+      if (da === db) return 0;
+      return da < db ? 1 : -1;
+    });
+    if (recordList && visits.length) {
       recordList.innerHTML = "";
-      records.forEach(function (rec) {
-        if (!rec || !rec.name) return;
-        var li = document.createElement("li");
-        li.className = "vax-record";
-
-        var head = document.createElement("div");
-        head.className = "vax-record-head";
-        var name = document.createElement("strong");
-        name.className = "vax-name";
-        name.textContent = rec.name;
-        head.appendChild(name);
-        if (rec.given) {
-          var given = document.createElement("span");
-          given.className = "vax-given";
-          given.textContent = rec.given;
-          head.appendChild(given);
-        }
-        li.appendChild(head);
-
-        var meta = document.createElement("p");
-        meta.className = "vax-meta";
-        if (rec.date) {
-          var t = document.createElement("time");
-          t.setAttribute("datetime", rec.date);
-          t.textContent = formatDayLabel(rec.date);
-          meta.appendChild(t);
-        }
-        if (rec.clinicWeight) {
-          meta.appendChild(document.createTextNode(" · 診所重量 " + rec.clinicWeight));
-        }
-        li.appendChild(meta);
-
-        if (rec.what) {
-          var what = document.createElement("p");
-          what.className = "vax-what";
-          what.textContent = rec.what;
-          li.appendChild(what);
-        }
-
-        var covers = Array.isArray(rec.covers) ? rec.covers : [];
-        if (rec.purpose || rec.purposeIntro || covers.length) {
-          var coversLabel = document.createElement("p");
-          coversLabel.className = "vax-covers-label";
-          coversLabel.textContent = rec.purposeLabel || "有乜用";
-          li.appendChild(coversLabel);
-          if (rec.purpose) {
-            var purpose = document.createElement("p");
-            purpose.className = "vax-purpose";
-            purpose.textContent = rec.purpose;
-            li.appendChild(purpose);
+      visits.forEach(function (visit) {
+        if (!visit) return;
+        var shots = Array.isArray(visit.shots) ? visit.shots : [];
+        if (!shots.length) return;
+        var section = document.createElement("section");
+        section.className = "vax-visit";
+        if (visit.date || visit.clinicWeight || visit.vet || visit.given) {
+          var header = document.createElement("header");
+          header.className = "vax-visit-head";
+          if (visit.date) {
+            var h4 = document.createElement("h4");
+            h4.className = "vax-visit-date";
+            var t = document.createElement("time");
+            t.setAttribute("datetime", visit.date);
+            t.textContent = formatDayLabel(visit.date);
+            h4.appendChild(t);
+            header.appendChild(h4);
           }
-          if (rec.purposeIntro) {
-            var intro = document.createElement("p");
-            intro.className = "vax-purpose-intro";
-            intro.textContent = rec.purposeIntro;
-            li.appendChild(intro);
+          var metaParts = [];
+          if (visit.given) metaParts.push("打針：" + visit.given);
+          if (visit.clinicWeight) metaParts.push("診所重量 " + visit.clinicWeight);
+          if (visit.vet) metaParts.push(visit.vet);
+          if (metaParts.length) {
+            var meta = document.createElement("p");
+            meta.className = "vax-visit-meta";
+            meta.textContent = metaParts.join(" · ");
+            header.appendChild(meta);
           }
-          if (covers.length && !rec.purpose) {
-            var coversUl = document.createElement("ul");
-            coversUl.className = "vax-covers";
-            covers.forEach(function (c) {
-              var item = document.createElement("li");
-              var text;
-              var note;
-              if (typeof c === "string") {
-                text = c;
-              } else if (c && c.name) {
-                text = c.en ? c.name + "（" + c.en + "）" : c.name;
-                note = c.note;
-              } else {
-                return;
-              }
-              if (note) {
-                var strong = document.createElement("strong");
-                strong.className = "vax-cover-name";
-                strong.textContent = text;
-                item.appendChild(strong);
-                item.appendChild(document.createTextNode("：" + note));
-              } else {
-                item.textContent = text;
-              }
-              coversUl.appendChild(item);
-            });
-            li.appendChild(coversUl);
-          }
+          section.appendChild(header);
         }
-
-        if (rec.interval) {
-          var intervalLabel = document.createElement("p");
-          intervalLabel.className = "vax-covers-label";
-          intervalLabel.textContent = rec.intervalLabel || "幾耐打一劑";
-          li.appendChild(intervalLabel);
-          var interval = document.createElement("p");
-          interval.className = "vax-interval";
-          interval.textContent = rec.interval;
-          li.appendChild(interval);
-        }
-
-        var details = document.createElement("dl");
-        details.className = "vax-details";
-        function addDetail(label, valueNode) {
-          if (!label || !valueNode) return;
-          var row = document.createElement("div");
-          var dt = document.createElement("dt");
-          dt.textContent = label;
-          var dd = document.createElement("dd");
-          if (typeof valueNode === "string") dd.textContent = valueNode;
-          else dd.appendChild(valueNode);
-          row.appendChild(dt);
-          row.appendChild(dd);
-          details.appendChild(row);
-        }
-        if (rec.batch) addDetail(rec.batchLabel || "Batch", rec.batch);
-        if (rec.expiry) addDetail("有效期", rec.expiry);
-        if (vax.vet) addDetail("獸醫", vax.vet);
-        if (rec.boosterDate) {
-          var bt = document.createElement("time");
-          bt.setAttribute("datetime", rec.boosterDate);
-          bt.textContent = formatDayLabel(rec.boosterDate);
-          addDetail("下次加強針", bt);
-        }
-        li.appendChild(details);
-        recordList.appendChild(li);
+        var ul = document.createElement("ul");
+        ul.className = "vax-record-list";
+        shots.forEach(function (rec) {
+          var item = renderVaxShot(vax, visit, rec);
+          if (item) ul.appendChild(item);
+        });
+        section.appendChild(ul);
+        recordList.appendChild(section);
       });
     }
 
     var boosterList = document.getElementById("vax-booster-list");
-    if (boosterList && records.length) {
-      var boosters = records
-        .filter(function (rec) { return rec && rec.boosterDate && rec.name; })
-        .slice()
-        .sort(function (a, b) {
-          if (a.boosterDate === b.boosterDate) return 0;
-          return a.boosterDate < b.boosterDate ? -1 : 1;
+    if (boosterList) {
+      var boosters = [];
+      visits.forEach(function (visit) {
+        var shots = visit && Array.isArray(visit.shots) ? visit.shots : [];
+        shots.forEach(function (rec) {
+          rec = mergeVaxShot(vax, visit, rec);
+          if (rec && rec.name && rec.boosterDate && isUpcomingBooster(rec.boosterDate)) {
+            boosters.push(rec);
+          }
         });
+      });
+      boosters.sort(function (a, b) {
+        if (a.boosterDate === b.boosterDate) return 0;
+        return a.boosterDate < b.boosterDate ? -1 : 1;
+      });
       boosterList.innerHTML = "";
       boosters.forEach(function (rec) {
         var li = document.createElement("li");

@@ -37,22 +37,42 @@
     {
       "date": "2026-11-22",
       "weight": "4.6kg"
+    },
+    {
+      "date": "2025-11-22",
+      "weight": "4.6kg"
+    },
+    {
+      "date": "2025-10-25",
+      "weight": "4.5kg"
+    },
+    {
+      "date": "2024-11-13",
+      "weight": "4.9kg"
     }
   ],
   "vaccinations": {
-    "cardImage": "images/simba-vaccination-card-2026-12-05.jpg",
-    "cardAlt": "Simba 針卡（2026年12月5日）",
-    "vet": "DR. YUEN TING DOROTHY CHEUNG",
-    "records": [
+    "cards": [
       {
-        "date": "2026-12-05",
-        "name": "Nobivac DHPPi",
-        "given": "DHPPi",
-        "batchLabel": "Batch",
-        "batch": "A858A01",
-        "expiry": "04-2028",
-        "clinicWeight": "4.4kg",
-        "boosterDate": "2029-12-05",
+        "src": "images/simba-vaccination-card-2026-12-05.jpg",
+        "alt": "Simba 針卡（2026年12月5日）",
+        "caption": "2026年12月5日",
+        "width": 1600,
+        "height": 920
+      },
+      {
+        "src": "images/simba-vaccination-card-2024-2025.jpg",
+        "alt": "Simba 針卡（2024年至2025年）",
+        "caption": "2024年至2025年",
+        "width": 1800,
+        "height": 1177
+      }
+    ],
+    "vaccineTypes": {
+      "Nobivac DHPPi": {
+        "what": "這是一針預防四種狗用病毒的疫苗。",
+        "purposeLabel": "有乜用",
+        "purposeIntro": "打咗可幫助預防：",
         "covers": [
           {
             "name": "狗瘟熱",
@@ -75,34 +95,120 @@
             "note": "嚴重腸胃炎，幼犬尤其危險"
           }
         ],
-        "what": "這是一針預防四種狗用病毒的疫苗。",
-        "purposeLabel": "有乜用",
-        "purposeIntro": "打咗可幫助預防：",
-        "intervalLabel": "幾耐打一劑",
-        "interval": "根據呢張針卡，今次 2026年12月5日打完，下次加強針係 2029年12月5日，即大約每 3 年打一劑。",
-        "intervalShort": "大約每 3 年一劑"
+        "intervalLabel": "幾耐打一劑"
       },
-      {
-        "date": "2026-12-05",
-        "name": "Nobivac L4",
-        "given": "L4",
-        "batchLabel": "Lot",
-        "batch": "A476A01",
-        "expiry": "06-2027",
-        "clinicWeight": "4.4kg",
-        "boosterDate": "2027-12-05",
-        "covers": [
-          {
-            "name": "鉤端螺旋體",
-            "en": "Leptospira"
-          }
-        ],
+      "Nobivac L4": {
         "what": "這是一針預防鉤端螺旋體病的疫苗（四價）。",
         "purposeLabel": "有乜用",
         "purpose": "打咗可幫助預防鉤端螺旋體菌感染；呢種細菌可經受污染的水或動物尿液傳播，可令狗發燒、影響肝腎，人亦有機會受感染。",
-        "intervalLabel": "幾耐打一劑",
-        "interval": "根據呢張針卡，今次 2026年12月5日打完，下次加強針係 2027年12月5日，即大約每 1 年打一劑。",
-        "intervalShort": "大約每 1 年一劑"
+        "intervalLabel": "幾耐打一劑"
+      }
+    },
+    "visits": [
+      {
+        "date": "2026-12-05",
+        "clinicWeight": "4.4kg",
+        "vet": "DR. YUEN TING DOROTHY CHEUNG",
+        "shots": [
+          {
+            "name": "Nobivac DHPPi",
+            "given": "DHPPi",
+            "batchLabel": "Batch",
+            "batch": "A858A01",
+            "expiry": "04-2028",
+            "boosterDate": "2029-12-05",
+            "interval": "根據呢張針卡，今次 2026年12月5日打完，下次加強針係 2029年12月5日，即大約每 3 年打一劑。",
+            "intervalShort": "大約每 3 年一劑"
+          },
+          {
+            "name": "Nobivac L4",
+            "given": "L4",
+            "batchLabel": "Lot",
+            "batch": "A476A01",
+            "expiry": "06-2027",
+            "boosterDate": "2027-12-05",
+            "interval": "根據呢張針卡，今次 2026年12月5日打完，下次加強針係 2027年12月5日，即大約每 1 年打一劑。",
+            "intervalShort": "大約每 1 年一劑"
+          }
+        ]
+      },
+      {
+        "date": "2025-11-22",
+        "clinicWeight": "4.6kg",
+        "vet": "DR. YUEN TING DOROTHY CHEUNG",
+        "given": "DHPPi L",
+        "shots": [
+          {
+            "name": "Nobivac DHPPi",
+            "given": "DHPPi",
+            "batchLabel": "Batch",
+            "batch": "A800A01",
+            "boosterDate": "2026-11",
+            "interval": "根據呢張針卡，今次 2025年11月22日打完，下次加強針係 2026年11月。",
+            "expiry": "07-2026"
+          },
+          {
+            "name": "Nobivac L4",
+            "given": "L4",
+            "batchLabel": "Lot",
+            "batch": "A445A01",
+            "boosterDate": "2026-11",
+            "interval": "根據呢張針卡，今次 2025年11月22日打完，下次加強針係 2026年11月。",
+            "expiry": "11-2026"
+          }
+        ]
+      },
+      {
+        "date": "2025-10-25",
+        "clinicWeight": "4.5kg",
+        "vet": "DR. YUEN TING DOROTHY CHEUNG",
+        "given": "DHPPi L",
+        "shots": [
+          {
+            "name": "Nobivac DHPPi",
+            "given": "DHPPi",
+            "batchLabel": "Batch",
+            "batch": "A788F01",
+            "boosterDate": "2025-11-25",
+            "interval": "根據呢張針卡，今次 2025年10月25日打完，下次加強針係 2025年11月25日。",
+            "expiryNote": "被下一張貼紙遮住，睇唔清"
+          },
+          {
+            "name": "Nobivac L4",
+            "given": "L4",
+            "batchLabel": "Lot",
+            "batch": "A419A01",
+            "boosterDate": "2025-11-25",
+            "interval": "根據呢張針卡，今次 2025年10月25日打完，下次加強針係 2025年11月25日。",
+            "expiry": "03-2026"
+          }
+        ]
+      },
+      {
+        "date": "2024-11-13",
+        "clinicWeight": "4.9kg",
+        "vet": "DR. KA YUNG WONG",
+        "given": "DHPPi L",
+        "shots": [
+          {
+            "name": "Nobivac DHPPi",
+            "given": "DHPPi",
+            "batchLabel": "Batch",
+            "batch": "A788F01",
+            "boosterDate": "2024-12-13",
+            "interval": "根據呢張針卡，今次 2024年11月13日打完，下次加強針係 2024年12月13日。",
+            "expiry": "05-2026"
+          },
+          {
+            "name": "Nobivac L4",
+            "given": "L4",
+            "batchLabel": "Lot",
+            "batch": "A386A01",
+            "boosterDate": "2024-12-13",
+            "interval": "根據呢張針卡，今次 2024年11月13日打完，下次加強針係 2024年12月13日。",
+            "expiry": "06-2025"
+          }
+        ]
       }
     ]
   }
