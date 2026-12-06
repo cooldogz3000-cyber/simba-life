@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PY="${SIMBA_MEDIA_PYTHON:-}"
+if [[ -z "$PY" ]]; then
+  if [[ -x /home/box/venvs/simba-media/bin/python ]]; then
+    PY=/home/box/venvs/simba-media/bin/python
+  else
+    PY=python3
+  fi
+fi
+exec "$PY" "$ROOT/scripts/convert-media.py" "$@"
