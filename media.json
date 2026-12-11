@@ -9042,6 +9042,55 @@
     "alt": "grey toy poodle Simba — 這隻小狗有點乖，又有點可愛🥰"
   },
   {
+    "id": "outing-2026-12-11-walk-with-grandma-1",
+    "type": "image",
+    "src": "images/outing-2026-12-11-walk-with-grandma-1.jpg",
+    "date": "2026-12-11",
+    "tags": [
+      "外出",
+      "家人"
+    ],
+    "entryId": "outing-2026-12-11-walk-with-grandma",
+    "alt": "night walk: person seen from behind in a dark jacket and grey sweatpants walking grey toy poodle Simba on a leash along a brick sidewalk beside red and white barriers"
+  },
+  {
+    "id": "outing-2026-12-11-walk-with-grandma-2",
+    "type": "image",
+    "src": "images/outing-2026-12-11-walk-with-grandma-2.jpg",
+    "date": "2026-12-11",
+    "tags": [
+      "外出",
+      "家人"
+    ],
+    "entryId": "outing-2026-12-11-walk-with-grandma",
+    "alt": "person in a grey jacket standing on the sidewalk holding a yellow leash, grey toy poodle Simba sniffing by a drain at night"
+  },
+  {
+    "id": "outing-2026-12-11-walk-with-grandma-3",
+    "type": "image",
+    "src": "images/outing-2026-12-11-walk-with-grandma-3.jpg",
+    "date": "2026-12-11",
+    "tags": [
+      "外出",
+      "家人"
+    ],
+    "entryId": "outing-2026-12-11-walk-with-grandma",
+    "alt": "wider night street view: person in a grey jacket holding a yellow leash, grey toy poodle Simba beside a drain and concrete wall"
+  },
+  {
+    "id": "outing-2026-12-11-walk-with-grandma-v1",
+    "type": "video",
+    "src": "videos/outing-2026-12-11-walk-with-grandma.mp4",
+    "thumb": "images/outing-2026-12-11-walk-with-grandma-poster.jpg",
+    "date": "2026-12-11",
+    "tags": [
+      "外出",
+      "家人"
+    ],
+    "entryId": "outing-2026-12-11-walk-with-grandma",
+    "alt": "night walk video: person in a grey jacket and glasses walking grey toy poodle Simba on a yellow leash along a brick sidewalk beside a blue fence"
+  },
+  {
     "id": "simba-mom-driving-test-2026-12-10-1",
     "type": "image",
     "src": "images/simba-mom-driving-test-2026-12-10-1.jpg",
