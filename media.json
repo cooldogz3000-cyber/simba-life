@@ -1,5 +1,27 @@
 [
   {
+    "id": "outing-2026-12-21-not-afraid-of-cold-1",
+    "type": "image",
+    "src": "images/outing-2026-12-21-not-afraid-of-cold-1.jpg",
+    "date": "2026-12-21",
+    "tags": [
+      "外出"
+    ],
+    "entryId": "outing-2026-12-21-not-afraid-of-cold",
+    "alt": "grey toy poodle Simba sitting on the playground tiles at night, framed by a yellow ring toy held up in the foreground by a hand"
+  },
+  {
+    "id": "outing-2026-12-21-not-afraid-of-cold-2",
+    "type": "image",
+    "src": "images/outing-2026-12-21-not-afraid-of-cold-2.jpg",
+    "date": "2026-12-21",
+    "tags": [
+      "外出"
+    ],
+    "entryId": "outing-2026-12-21-not-afraid-of-cold",
+    "alt": "close-up of grey curly toy poodle Simba standing on the playground tiles at night, looking up at the camera"
+  },
+  {
     "id": "day-2022-10-07-is-he-cute-or-my-son-1",
     "type": "image",
     "src": "images/simba-is-he-cute-or-my-son-2022-10-07.jpg",
