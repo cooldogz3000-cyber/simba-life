@@ -1,5 +1,53 @@
 [
   {
+    "id": "outing-2026-12-22-pick-up-mom-1",
+    "type": "image",
+    "src": "images/outing-2026-12-22-pick-up-mom-1.jpg",
+    "date": "2026-12-22",
+    "tags": [
+      "外出",
+      "家人"
+    ],
+    "entryId": "outing-2026-12-22-pick-up-mom",
+    "alt": "man standing behind a red railing in a covered car park at night, grey curly toy poodle Simba standing in front of the railing looking at the camera"
+  },
+  {
+    "id": "outing-2026-12-22-pick-up-mom-2",
+    "type": "image",
+    "src": "images/outing-2026-12-22-pick-up-mom-2.jpg",
+    "date": "2026-12-22",
+    "tags": [
+      "外出",
+      "家人"
+    ],
+    "entryId": "outing-2026-12-22-pick-up-mom",
+    "alt": "man standing behind a red railing in a covered car park at night holding a leash, grey curly toy poodle Simba standing in front of the railing"
+  },
+  {
+    "id": "outing-2026-12-22-pick-up-mom-3",
+    "type": "image",
+    "src": "images/outing-2026-12-22-pick-up-mom-3.jpg",
+    "date": "2026-12-22",
+    "tags": [
+      "外出"
+    ],
+    "entryId": "outing-2026-12-22-pick-up-mom",
+    "alt": "grey curly toy poodle Simba on pale tiled floor indoors, looking up at the camera, yellow-green leash attached"
+  },
+  {
+    "id": "outing-2026-12-22-pick-up-mom-v1",
+    "type": "video",
+    "src": "videos/outing-2026-12-22-pick-up-mom.mp4",
+    "thumb": "images/outing-2026-12-22-pick-up-mom-poster.jpg",
+    "date": "2026-12-22",
+    "tags": [
+      "外出",
+      "家人"
+    ],
+    "entryId": "outing-2026-12-22-pick-up-mom",
+    "alt": "short video: night in a covered car park, a man standing behind a red railing while grey toy poodle Simba waits in front, then Simba coming close to the camera beside a person's legs"
+  },
+  {
     "id": "outing-2026-12-21-not-afraid-of-cold-3",
     "type": "image",
     "src": "images/outing-2026-12-21-not-afraid-of-cold-3.jpg",
