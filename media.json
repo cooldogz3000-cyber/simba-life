@@ -1,4 +1,41 @@
 [
+    {
+      "id": "day-2026-12-23-stinky-dog-1",
+      "type": "image",
+      "src": "images/simba-stinky-dog-2026-12-23-1.jpg",
+      "date": "2026-12-23",
+      "tags": [
+        "日常",
+        "日記"
+      ],
+      "entryId": "day-2026-12-23-stinky-dog",
+      "alt": "grey curly toy poodle Simba standing on a pink-and-green foam puzzle mat indoors, tongue out, a blue ring toy and a grey plush toy in front"
+    },
+    {
+      "id": "day-2026-12-23-stinky-dog-2",
+      "type": "image",
+      "src": "images/simba-stinky-dog-2026-12-23-2.jpg",
+      "date": "2026-12-23",
+      "tags": [
+        "日常",
+        "日記"
+      ],
+      "entryId": "day-2026-12-23-stinky-dog",
+      "alt": "grey curly toy poodle Simba standing on an indoor mat licking its lips, a wooden cabinet and a sofa with a tissue box behind"
+    },
+    {
+      "id": "day-2026-12-23-stinky-dog-3",
+      "type": "image",
+      "src": "images/simba-stinky-dog-2026-12-23-3.jpg",
+      "date": "2026-12-23",
+      "tags": [
+        "日常",
+        "日記",
+        "家人"
+      ],
+      "entryId": "day-2026-12-23-stinky-dog",
+      "alt": "grey curly toy poodle Simba lying on its back on a person's lap, tongue out, the person's arm and clothes around it, a red-and-white patterned blanket below"
+    },
   {
     "id": "outing-2026-12-22-pick-up-mom-1",
     "type": "image",
