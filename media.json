@@ -1,4 +1,27 @@
 [
+  {
+    "id": "outing-2026-12-24-christmas-eve-night-dog-1",
+    "type": "image",
+    "src": "images/outing-2026-12-24-christmas-eve-night-dog-1.jpg",
+    "date": "2026-12-24",
+    "tags": [
+      "外出"
+    ],
+    "entryId": "outing-2026-12-24-christmas-eve-night-dog",
+    "alt": "grey curly toy poodle Simba standing on grass beside a road, seen from behind, yellow leash attached, bushes and a railing with parked cars beyond"
+  },
+  {
+    "id": "outing-2026-12-24-christmas-eve-night-dog-v1",
+    "type": "video",
+    "src": "videos/outing-2026-12-24-christmas-eve-night-dog.mp4",
+    "thumb": "images/outing-2026-12-24-christmas-eve-night-dog-poster.jpg",
+    "date": "2026-12-24",
+    "tags": [
+      "外出"
+    ],
+    "entryId": "outing-2026-12-24-christmas-eve-night-dog",
+    "alt": "short video: night on a paved courtyard, grey toy poodle Simba running toward the camera carrying a yellow ring toy"
+  },
     {
       "id": "day-2026-12-23-stinky-dog-1",
       "type": "image",
