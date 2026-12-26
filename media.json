@@ -1,5 +1,57 @@
 [
   {
+    "id": "day-2026-12-25-biting-dog-1",
+    "type": "image",
+    "src": "images/simba-biting-dog-2026-12-25-1.jpg",
+    "date": "2026-12-25",
+    "tags": [
+      "日常",
+      "日記",
+      "家人"
+    ],
+    "entryId": "day-2026-12-25-biting-dog",
+    "alt": "person's bare leg with a small purple bite mark, a cream dog bed and a pen behind on the tiled floor indoors"
+  },
+  {
+    "id": "day-2026-12-25-biting-dog-2",
+    "type": "image",
+    "src": "images/simba-biting-dog-2026-12-25-2.jpg",
+    "date": "2026-12-25",
+    "tags": [
+      "日常",
+      "日記",
+      "家人"
+    ],
+    "entryId": "day-2026-12-25-biting-dog",
+    "alt": "person's arm and elbow with small red bite marks, a white knitted sleeve at the top, indoors"
+  },
+  {
+    "id": "day-2026-12-25-biting-dog-3",
+    "type": "image",
+    "src": "images/simba-biting-dog-2026-12-25-3.jpg",
+    "date": "2026-12-25",
+    "tags": [
+      "日常",
+      "日記"
+    ],
+    "entryId": "day-2026-12-25-biting-dog",
+    "alt": "grey curly toy poodle Simba standing on the indoor floor looking at the camera, a pen with plush toys behind"
+  },
+  {
+    "id": "day-2026-12-25-biting-dog-v1",
+    "type": "video",
+    "src": "videos/simba-biting-dog-2026-12-25.mp4",
+    "thumb": "images/simba-biting-dog-2026-12-25-poster.jpg",
+    "date": "2026-12-25",
+    "tags": [
+      "日常",
+      "日記",
+      "家人"
+    ],
+    "entryId": "day-2026-12-25-biting-dog",
+    "alt": "short video: grey curly toy poodle Simba in an indoor pen with green plush toys and a red heart toy, a hand reaching in toward the crate"
+  },
+  {
     "id": "outing-2026-12-24-christmas-eve-night-dog-1",
     "type": "image",
     "src": "images/outing-2026-12-24-christmas-eve-night-dog-1.jpg",
