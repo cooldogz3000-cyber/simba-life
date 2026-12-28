@@ -1,5 +1,28 @@
 [
   {
+    "id": "outing-2026-12-28-rb-dog-1",
+    "type": "image",
+    "src": "images/outing-2026-12-28-rb-dog-1.jpg",
+    "date": "2026-12-28",
+    "tags": [
+      "外出"
+    ],
+    "entryId": "outing-2026-12-28-rb-dog",
+    "alt": "grey curly toy poodle Simba wearing a red collar and bone-shaped tag, sitting in a fluffy brown dog bed inside an indoor pen, an orange ball toy in front"
+  },
+  {
+    "id": "outing-2026-12-28-rb-dog-v1",
+    "type": "video",
+    "src": "videos/outing-2026-12-28-rb-dog.mp4",
+    "thumb": "images/outing-2026-12-28-rb-dog-poster.jpg",
+    "date": "2026-12-28",
+    "tags": [
+      "外出"
+    ],
+    "entryId": "outing-2026-12-28-rb-dog",
+    "alt": "short video: grey curly toy poodle Simba on a yellow leash walking at night through a covered plaza with Christmas lights and poinsettias, then along a path and grass"
+  },
+  {
     "id": "outing-2026-12-27-loved-by-everyone-1",
     "type": "image",
     "src": "images/outing-2026-12-27-loved-by-everyone-1.jpg",
