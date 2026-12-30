@@ -12,6 +12,31 @@
     "alt": "grey curly toy poodle Simba wearing a light blue sweater indoors in a pen, looking up at the camera, with a blue ring toy and bags beside it"
   },
   {
+    "id": "day-2026-12-30-grandma-birthday-2",
+    "type": "image",
+    "src": "images/simba-grandma-birthday-2026-12-30-2.jpg",
+    "date": "2026-12-30",
+    "tags": [
+      "日常",
+      "日記"
+    ],
+    "entryId": "day-2026-12-30-grandma-birthday",
+    "alt": "grey curly toy poodle Simba wearing a light blue striped sweater, bending down to a metal bowl on a light tiled floor indoors, with a yellow stool behind"
+  },
+  {
+    "id": "day-2026-12-30-grandma-birthday-v1",
+    "type": "video",
+    "src": "videos/simba-grandma-birthday-2026-12-30.mp4",
+    "thumb": "images/simba-grandma-birthday-2026-12-30-poster.jpg",
+    "date": "2026-12-30",
+    "tags": [
+      "日常",
+      "日記"
+    ],
+    "entryId": "day-2026-12-30-grandma-birthday",
+    "alt": "short video: grey curly toy poodle Simba wearing a light blue striped sweater inside a white plastic pen, later lowering its head into the pen"
+  },
+  {
     "id": "day-2026-12-29-big-head-b-dog-1",
     "type": "image",
     "src": "images/simba-big-head-b-dog-2026-12-29-1.jpg",
