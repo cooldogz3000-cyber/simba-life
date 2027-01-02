@@ -1,5 +1,16 @@
 [
   {
+    "id": "outing-2027-01-02-brown-shirt-dog-1",
+    "type": "image",
+    "src": "images/outing-2027-01-02-brown-shirt-dog-1.jpg",
+    "date": "2027-01-02",
+    "tags": [
+      "外出"
+    ],
+    "entryId": "outing-2027-01-02-brown-shirt-dog",
+    "alt": "grey curly toy poodle Simba wearing a brown sweater and on a leash, sitting on a brick walkway at night, with buildings and street lights behind"
+  },
+  {
     "id": "day-2027-01-02-hong-kong-morning-1",
     "type": "image",
     "src": "images/simba-hong-kong-morning-2027-01-02.jpg",
